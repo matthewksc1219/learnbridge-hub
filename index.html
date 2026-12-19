@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f766e">
+<meta name="description" content="學伴橋 LearnBridge Hub — SEN／兒童學習機構後台：老師派功課、全班進度、家長週報。本機優先、零收集、永不賣廣告。">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' http://localhost:* http://127.0.0.1:* https:; font-src 'self'; object-src 'none'; base-uri 'self'">
+<title>學伴橋 LearnBridge Hub</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#f4f8f7;--card:#fff;--ink:#17332f;--muted:#55706a;--line:#d7e6e2;--teal:#0f766e;--teal2:#115e59;--orange:#f59e0b;--soft:#e6f4f1;--warn:#fff7e6;--radius:20px;--fs:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:system-ui,-apple-system,"PingFang HK","Microsoft JhengHei","Noto Sans TC",sans-serif;background:var(--bg);color:var(--ink);font-size:var(--fs);line-height:1.65}
+body.large{--fs:21px}body.xlarge{--fs:24px}
+body.contrast{--bg:#fff;--card:#fff;--ink:#000;--muted:#222;--line:#000;--teal:#004d40;--soft:#e0f2f1}
+body.reduce-motion *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+a{color:var(--teal2)}button,input,select,textarea{font:inherit}
+:focus-visible{outline:4px solid var(--orange);outline-offset:2px;border-radius:8px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:#fff;padding:10px 16px;z-index:99}
+header{background:linear-gradient(135deg,#0f766e,#134e4a);color:#fff;padding:26px 20px 22px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.brand{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.brand img{width:72px;height:72px;border-radius:18px;background:#fff}
+.brand h1{margin:0;font-size:1.9rem;line-height:1.25}.brand p{margin:4px 0 0;opacity:.92}
+.head-tools{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.head-tools select,.head-tools button{min-height:52px;border-radius:14px;border:2px solid rgba(255,255,255,.65);padding:8px 14px;background:#fff;color:var(--ink);cursor:pointer;width:auto}
+.head-tools label{margin:0}
+.pill{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.5);padding:4px 12px;border-radius:999px;font-size:.92rem}
+nav.tabs{position:sticky;top:0;z-index:20;background:var(--bg);padding:16px 0 6px}
+nav.tabs .wrap{display:flex;gap:10px;flex-wrap:wrap}
+nav.tabs button{min-height:56px;padding:10px 22px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-weight:700}
+nav.tabs button[aria-selected="true"]{background:var(--teal);color:#fff;border-color:var(--teal)}
+main{padding:18px 0 70px}section.view{display:none}section.view.active{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;margin:0 0 22px;box-shadow:0 2px 10px rgba(15,60,55,.05)}
+.card h2{margin:0 0 8px;font-size:1.45rem}.card h3{margin:22px 0 8px}
+.muted{color:var(--muted)}.small{font-size:.92rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.stat{background:var(--soft);border-radius:16px;padding:20px}.stat b{font-size:2rem;display:block;line-height:1.2}
+.btn{min-height:56px;padding:12px 24px;border-radius:16px;border:2px solid var(--teal);background:var(--teal);color:#fff;cursor:pointer;font-weight:700}
+.btn.secondary{background:var(--card);color:var(--teal2)}.btn.warn{background:#fff;color:#92400e;border-color:var(--orange)}
+.btn:active{transform:translateY(1px)}
+label{display:block;font-weight:700;margin:16px 0 6px}
+input[type=text],input[type=date],input[type=number],input[type=password],input[type=url],select,textarea{width:100%;min-height:56px;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink)}
+textarea{min-height:120px}
+.checks{display:flex;gap:12px;flex-wrap:wrap}.checks label{font-weight:400;background:var(--soft);padding:10px 16px;border-radius:999px;margin:6px 0;cursor:pointer}
+.checks input{width:22px;height:22px;vertical-align:-4px}
+.app-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.app-card{border:2px solid var(--line);border-radius:18px;padding:20px;background:var(--card);text-align:left;cursor:pointer;color:var(--ink);width:100%}
+.app-card[aria-pressed="true"]{border-color:var(--teal);background:var(--soft)}
+.app-card .ico{font-size:2rem}.app-card b{display:block;font-size:1.12rem;margin:6px 0}
+.bar{height:18px;background:var(--soft);border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),#2dd4bf);border-radius:999px}
+.row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.row .grow{flex:1;min-width:200px}
+.chip{display:inline-block;background:var(--soft);border-radius:999px;padding:3px 12px;margin:2px;font-size:.92rem}
+.chip.done{background:#dcfce7}.chip.todo{background:var(--warn)}
+table{width:100%;border-collapse:collapse}th,td{padding:14px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.notice{background:var(--warn);border:1px solid #fcd34d;border-radius:16px;padding:18px 20px;margin:0 0 22px}
+.ok{background:#ecfdf5;border-color:#6ee7b7}
+body.simple .adv-only{display:none!important}
+.report{background:#fffdf7;border:2px dashed #f59e0b;border-radius:18px;padding:24px;white-space:pre-wrap}
+footer{padding:30px 0 50px;color:var(--muted)}
+.kbd{border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:0 7px;background:var(--card)}
+@media(max-width:640px){.brand h1{font-size:1.5rem}.brand img{width:56px;height:56px}header{padding:18px 14px 16px}.card{padding:20px}nav.tabs button{flex:1 1 42%;padding:10px 8px}th:nth-child(3),td:nth-child(3){display:none}}
+@media print{header,nav.tabs,footer,.no-print{display:none!important}body{background:#fff}section.view{display:none!important}#view-report{display:block!important}.card{box-shadow:none;border:none}}
+</style>
+</head>
+<body class="simple">
+<a class="skip" href="#main" data-i18n="skip">跳到主要內容</a>
+<header>
+ <div class="wrap brand">
+  <img src="icon.svg" alt="">
+  <div>
+   <h1 data-i18n="title">學伴橋 LearnBridge Hub</h1>
+   <p data-i18n="subtitle">SEN／兒童學習機構後台 — 老師派功課、全班進度、家長週報</p>
+   <span class="pill" data-i18n="privacyPill">本機優先 · 零收集 · 永不賣廣告</span>
+   <span class="pill" data-i18n="demoPill">示範資料（化名）</span>
+  </div>
+  <div class="head-tools" role="group" aria-label="settings">
+   <label class="small" for="langSel" data-i18n="lang">語言</label>
+   <select id="langSel"><option value="zh-Hant">繁體中文</option><option value="zh-Hans">简体中文</option><option value="en">English</option></select>
+   <button id="modeBtn" type="button" aria-pressed="false"></button>
+   <button id="a11yBtn" type="button" data-i18n="a11y">無障礙</button>
+  </div>
+ </div>
+ <div class="wrap" id="a11yPanel" hidden style="margin-top:16px;background:rgba(255,255,255,.12);border-radius:16px;padding:16px">
+  <div class="checks">
+   <label><span data-i18n="fontSize">字體大小</span>
+    <select id="fontSel" style="width:auto;min-height:48px"><option value="">標準</option><option value="large">大</option><option value="xlarge">特大</option></select></label>
+   <label><input type="checkbox" id="contrastChk"> <span data-i18n="contrast">高對比</span></label>
+   <label><input type="checkbox" id="motionChk"> <span data-i18n="motion">減少動畫</span></label>
+   <label><input type="checkbox" id="calmChk"> <span data-i18n="calm">低刺激（柔和）</span></label>
+  </div>
+  <p class="small" data-i18n="a11yNote">支援鍵盤操作、螢幕閱讀器標籤與廣東話朗讀（視裝置語音而定）。</p>
+ </div>
+</header>
+
+<nav class="tabs" aria-label="main"><div class="wrap" role="tablist">
+ <button role="tab" data-view="today" aria-selected="true" data-i18n="tabToday">今日總覽</button>
+ <button role="tab" data-view="assign" aria-selected="false" data-i18n="tabAssign">派功課</button>
+ <button role="tab" data-view="progress" aria-selected="false" data-i18n="tabProgress">全班進度</button>
+ <button role="tab" data-view="report" aria-selected="false" data-i18n="tabReport">家長週報</button>
+ <button role="tab" data-view="advanced" aria-selected="false" class="adv-only" data-i18n="tabAdvanced">進階管理</button>
+</div></nav>
+
+<main id="main" class="wrap">
+<div class="notice" id="offlineNote"></div>
+
+<section class="view active" id="view-today" aria-labelledby="todayH">
+ <div class="card"><h2 id="todayH" data-i18n="todayH">今日，一眼睇晒</h2>
+  <p class="muted" data-i18n="todayP">唔排名、唔扣星、唔製造壓力。只睇邊個值得多陪伴、邊份功課要跟進。</p>
+  <div class="grid" id="statGrid"></div>
+ </div>
+ <div class="grid2">
+  <div class="card"><h2 data-i18n="dueH">快到期／待跟進功課</h2><div id="dueList"></div>
+   <p><button class="btn" data-goto="assign" data-i18n="goAssign">派一份新功課</button></p></div>
+  <div class="card"><h2 data-i18n="careH">值得多陪伴嘅小朋友</h2><p class="muted small" data-i18n="careP">按「重溫到期＋最近未練習」溫和提示，唔係成績排名。</p><div id="careList"></div></div>
+ </div>
+ <div class="card"><h2 data-i18n="appsH">六個學習 App</h2><p class="muted" data-i18n="appsP">撳一個 App，就可以直接派相關功課。進度由老師／家長匯入或手動記錄，唔會自動收集兒童資料。</p><div class="app-grid" id="appGrid"></div></div>
+</section>
+
+<section class="view" id="view-assign">
+ <div class="card"><h2 data-i18n="assignH">派功課（三步）</h2>
+  <h3 data-i18n="step1">第 1 步：揀 App 同活動</h3>
+  <div class="app-grid" id="assignApps"></div>
+  <label for="presetSel" data-i18n="preset">活動範本</label><select id="presetSel"></select>
+  <label for="assignTitle" data-i18n="assignTitle">功課名稱（可改）</label><input type="text" id="assignTitle">
+  <h3 data-i18n="step2">第 2 步：畀邊個做</h3>
+  <div class="checks" id="groupChecks">
+   <label><input type="radio" name="grp" value="all" checked> <span data-i18n="grpAll">全班</span></label>
+   <label><input type="radio" name="grp" value="support"> <span data-i18n="grpSupport">需要朗讀／大字支援</span></label>
+   <label><input type="radio" name="grp" value="pick"> <span data-i18n="grpPick">自選小朋友</span></label>
+  </div>
+  <div class="checks" id="pickList" hidden></div>
+  <h3 data-i18n="step3">第 3 步：時間同支援</h3>
+  <div class="grid2">
+   <div><label for="dueDate" data-i18n="dueDate">完成日期</label><input type="date" id="dueDate"></div>
+   <div><label for="minutes" data-i18n="minutes">建議分鐘（短而好）</label><input type="number" id="minutes" min="3" max="30" value="8"></div>
+  </div>
+  <label data-i18n="accom">支援安排</label>
+  <div class="checks" id="accomChecks"></div>
+  <label for="assignNote" data-i18n="note">畀家長嘅一句話（可選）</label><input type="text" id="assignNote" maxlength="120">
+  <p style="margin-top:22px"><button class="btn" id="createAssign" data-i18n="createAssign">派出去</button>
+  <span id="assignMsg" role="status" aria-live="polite"></span></p>
+ </div>
+ <div class="card"><h2 data-i18n="assignListH">已派功課</h2><p class="muted small" data-i18n="assignListP">撳小朋友名牌可以標記完成／未完成；完成只加星，永不扣分。</p><div id="assignList"></div></div>
+ <div class="card"><h2 data-i18n="childPreviewH">小朋友見到嘅樣子（預覽）</h2><div id="childPreview"></div></div>
+</section>
+
+<section class="view" id="view-progress">
+ <div class="card"><h2 data-i18n="progressH">全班進度</h2>
+  <p class="muted" data-i18n="progressP">睇全班邊個範疇最有信心、邊度要慢慢嚟；唔顯示排名。</p>
+  <div id="appBars"></div>
+ </div>
+ <div class="card"><h2 data-i18n="studentsH">每位小朋友（化名）</h2><div id="studentTable"></div></div>
+ <div class="card adv-only"><h2 data-i18n="recordH">記錄一次練習（進階）</h2>
+  <div class="grid2">
+   <div><label for="recStudent" data-i18n="student">小朋友</label><select id="recStudent"></select></div>
+   <div><label for="recApp">App</label><select id="recApp"></select></div>
+   <div><label for="recMinutes" data-i18n="recMinutes">練習分鐘</label><input type="number" id="recMinutes" min="1" max="60" value="8"></div>
+   <div><label for="recStars" data-i18n="recStars">新增星星（只加唔減）</label><input type="number" id="recStars" min="0" max="20" value="3"></div>
+  </div>
+  <p><button class="btn" id="recordBtn" data-i18n="recordBtn">記錄並安排 1／3／7 日重溫</button> <span id="recordMsg" role="status"></span></p>
+ </div>
+</section>
+
+<section class="view" id="view-report">
+ <div class="card no-print"><h2 data-i18n="reportH">家長週報</h2>
+  <p class="muted" data-i18n="reportP">先講做得好嘅地方，再畀一個 5 分鐘親子小活動。唔比較其他小朋友。</p>
+  <div class="grid2">
+   <div><label for="reportStudent" data-i18n="student">小朋友</label><select id="reportStudent"></select></div>
+   <div><label for="teacherNote" data-i18n="teacherNote">老師一句話（可選）</label><input type="text" id="teacherNote" maxlength="140"></div>
+  </div>
+  <p class="row" style="margin-top:20px">
+   <button class="btn" id="genReport" data-i18n="genReport">生成週報</button>
+   <button class="btn secondary" id="readReport" data-i18n="readAloud">朗讀</button>
+   <button class="btn secondary" id="copyReport" data-i18n="copy">複製文字</button>
+   <button class="btn secondary" id="dlReport" data-i18n="download">下載</button>
+   <button class="btn secondary" id="printReport" data-i18n="print">列印</button>
+   <span id="reportMsg" role="status" aria-live="polite"></span></p>
+ </div>
+ <div class="card"><div class="report" id="reportBox" tabindex="0"></div></div>
+</section>
+
+<section class="view" id="view-advanced">
+ <div class="card"><h2 data-i18n="aiH">AI 分析（家長／老師區）</h2>
+  <p class="muted" data-i18n="aiP">無 Key 都用到：本機規則分析零上傳。可選自帶最多 5 個 Agent，免費同本地優先；Key 只存呢部裝置，匯出自動剔除。</p>
+  <p><button class="btn" id="localAiBtn" data-i18n="localAi">用本機分析（推薦）</button></p>
+  <div id="localAiOut" aria-live="polite"></div>
+  <h3 data-i18n="agentH">自帶 AI Agent（最多 5 個）</h3>
+  <div class="notice ok" id="agentGuide"></div>
+  <div id="agentSlots"></div>
+  <label for="aiPreview" data-i18n="aiPreview">送出前預覽（匿名彙總，唔含姓名／化名）</label>
+  <textarea id="aiPreview" readonly></textarea>
+  <div class="checks"><label><input type="checkbox" id="aiConfirm"> <span data-i18n="aiConfirm">我已睇過預覽，同意送去我揀嘅 Agent</span></label></div>
+  <p class="row"><button class="btn secondary" id="refreshPreview" data-i18n="refreshPreview">更新預覽</button>
+  <button class="btn" id="sendAi" data-i18n="sendAi">送去所選 Agent 分析</button>
+  <button class="btn warn" id="clearKeys" data-i18n="clearKeys">清除所有 Key</button></p>
+  <div id="aiOut" aria-live="polite"></div>
+ </div>
+
+ <div class="card"><h2 data-i18n="manageH">班級管理</h2>
+  <div class="notice" data-i18n="pseudoWarn">私隱：請只用化名／編號，唔好輸入兒童全名、身份證、相片或聯絡資料。所有資料只存呢部裝置瀏覽器。</div>
+  <div class="grid2">
+   <div><label for="newNick" data-i18n="newNick">新增小朋友化名</label><input type="text" id="newNick" maxlength="20" placeholder="例如：星星09"></div>
+   <div><label for="newLevel" data-i18n="level">程度</label><select id="newLevel"><option>K1</option><option>K2</option><option>K3</option><option selected>P1</option><option>P2</option><option>P3</option></select></div>
+  </div>
+  <div class="checks" id="newSupport"></div>
+  <p><button class="btn" id="addStudent" data-i18n="addStudent">加入班級</button> <span id="addMsg" role="status"></span></p>
+  <h3 data-i18n="dataH">備份／匯入／匯出</h3>
+  <p class="row">
+   <button class="btn secondary" id="exportJson" data-i18n="exportJson">匯出備份 JSON（剔除 Key）</button>
+   <button class="btn secondary" id="exportCsv" data-i18n="exportCsv">匯出進度 CSV</button>
+   <label class="btn secondary" style="display:inline-flex;align-items:center;margin:0"><span data-i18n="importJson">匯入備份</span><input type="file" id="importFile" accept=".json,application/json" hidden></label>
+  </p>
+  <label for="csvIn" data-i18n="csvIn">批量加入（每行：化名,程度）</label>
+  <textarea id="csvIn" placeholder="星星09,P1&#10;月亮10,K3"></textarea>
+  <p><button class="btn secondary" id="importCsv" data-i18n="importCsv">批量加入</button></p>
+  <h3 data-i18n="dangerH">重設</h3>
+  <p class="row"><button class="btn warn" id="resetDemo" data-i18n="resetDemo">還原示範資料</button>
+  <button class="btn warn" id="wipeAll" data-i18n="wipeAll">刪除本機所有資料</button></p>
+  <div id="dataMsg" role="status" aria-live="polite"></div>
+ </div>
+
+ <div class="card"><h2 data-i18n="compareH">產品比較（摘要）</h2><div id="compareBox"></div>
+  <p class="small muted" data-i18n="compareNote">完整比較、定位同平台建議見倉庫 docs/。價格與功能以各產品官方最新公佈為準。</p></div>
+</section>
+</main>
+<footer><div class="wrap">
+ <p data-i18n="footer1">學伴橋 LearnBridge Hub v1.0.0（工作名，公開品牌前查商標／域名／社交帳號）· 首次開啟需要網絡，之後可離線使用核心功能。</p>
+ <p data-i18n="footer2">兒童永不賣廣告 · 零追蹤 · 資料只存裝置 · AI 分析只喺家長／老師進階區</p>
+</div></footer>
+<script>
+"use strict";
+const T={
+"zh-Hant":{skip:"跳到主要內容",title:"學伴橋 LearnBridge Hub",subtitle:"SEN／兒童學習機構後台 — 老師派功課、全班進度、家長週報",privacyPill:"本機優先 · 零收集 · 永不賣廣告",demoPill:"示範資料（化名）",lang:"語言",a11y:"無障礙",fontSize:"字體大小",contrast:"高對比",motion:"減少動畫",calm:"低刺激（柔和）",a11yNote:"支援鍵盤操作、螢幕閱讀器標籤與廣東話朗讀（視裝置語音而定）。",tabToday:"今日總覽",tabAssign:"派功課",tabProgress:"全班進度",tabReport:"家長週報",tabAdvanced:"進階管理",todayH:"今日，一眼睇晒",todayP:"唔排名、唔扣星、唔製造壓力。只睇邊個值得多陪伴、邊份功課要跟進。",dueH:"快到期／待跟進功課",goAssign:"派一份新功課",careH:"值得多陪伴嘅小朋友",careP:"按「重溫到期＋最近未練習」溫和提示，唔係成績排名。",appsH:"六個學習 App",appsP:"撳一個 App，就可以直接派相關功課。進度由老師／家長匯入或手動記錄，唔會自動收集兒童資料。",assignH:"派功課（三步）",step1:"第 1 步：揀 App 同活動",preset:"活動範本",assignTitle:"功課名稱（可改）",step2:"第 2 步：畀邊個做",grpAll:"全班",grpSupport:"需要朗讀／大字支援",grpPick:"自選小朋友",step3:"第 3 步：時間同支援",dueDate:"完成日期",minutes:"建議分鐘（短而好）",accom:"支援安排",note:"畀家長嘅一句話（可選）",createAssign:"派出去",assignListH:"已派功課",assignListP:"撳小朋友名牌可以標記完成／未完成；完成只加星，永不扣分。",childPreviewH:"小朋友見到嘅樣子（預覽）",progressH:"全班進度",progressP:"睇全班邊個範疇最有信心、邊度要慢慢嚟；唔顯示排名。",studentsH:"每位小朋友（化名）",recordH:"記錄一次練習（進階）",student:"小朋友",recMinutes:"練習分鐘",recStars:"新增星星（只加唔減）",recordBtn:"記錄並安排 1／3／7 日重溫",reportH:"家長週報",reportP:"先講做得好嘅地方，再畀一個 5 分鐘親子小活動。唔比較其他小朋友。",teacherNote:"老師一句話（可選）",genReport:"生成週報",readAloud:"朗讀",copy:"複製文字",download:"下載",print:"列印",aiH:"AI 分析（家長／老師區）",aiP:"無 Key 都用到：本機規則分析零上傳。可選自帶最多 5 個 Agent，免費同本地優先；Key 只存呢部裝置，匯出自動剔除。",localAi:"用本機分析（推薦）",agentH:"自帶 AI Agent（最多 5 個）",aiPreview:"送出前預覽（匿名彙總，唔含姓名／化名）",aiConfirm:"我已睇過預覽，同意送去我揀嘅 Agent",refreshPreview:"更新預覽",sendAi:"送去所選 Agent 分析",clearKeys:"清除所有 Key",manageH:"班級管理",pseudoWarn:"私隱：請只用化名／編號，唔好輸入兒童全名、身份證、相片或聯絡資料。所有資料只存呢部裝置瀏覽器。",newNick:"新增小朋友化名",level:"程度",addStudent:"加入班級",dataH:"備份／匯入／匯出",exportJson:"匯出備份 JSON（剔除 Key）",exportCsv:"匯出進度 CSV",importJson:"匯入備份",csvIn:"批量加入（每行：化名,程度）",importCsv:"批量加入",dangerH:"重設",resetDemo:"還原示範資料",wipeAll:"刪除本機所有資料",compareH:"產品比較（摘要）",compareNote:"完整比較、定位同平台建議見倉庫 docs/。價格與功能以各產品官方最新公佈為準。",footer1:"學伴橋 LearnBridge Hub v1.0.0（工作名，公開品牌前查商標／域名／社交帳號）· 首次開啟需要網絡，之後可離線使用核心功能。",footer2:"兒童永不賣廣告 · 零追蹤 · 資料只存裝置 · AI 分析只喺家長／老師進階區",simpleMode:"一般模式",advMode:"進階模式",toAdv:"切去進階模式",toSimple:"切去一般模式",offline:"首次開啟需要網絡載入；之後核心功能可離線使用。所有班級資料只存呢部裝置，唔上傳、唔追蹤、冇廣告。",students:"位小朋友",openAssign:"份功課未完成晒",reviewDue:"個重溫到期",weekStars:"今週新增星星",none:"暫時冇，慢慢嚟就好。",due:"完成日期",doneCount:"已完成",assignDone:"已派出去，老師辛苦晒！",pickOne:"請至少揀一位小朋友。",todayOne:"今日只做一件事",mins:"分鐘",rest:"攰就休息，聽日再嚟都得。",confidence:"全班信心",stars:"星星",mastery:"掌握",last:"最近練習",support:"支援",goal:"小目標",recorded:"已記錄，星星只升不跌。",copied:"已複製。",added:"已加入。",needNick:"請輸入化名。",confirmWipe:"確定刪除本機所有班級資料？呢個動作唔可以復原。",confirmReset:"還原示範資料會取代現有本機資料，確定？",confirmImport:"匯入會取代現有本機資料，確定？",badFile:"檔案格式唔啱，冇匯入任何資料。",imported:"匯入完成。",wiped:"已刪除本機資料。",aiNeedConfirm:"請先睇預覽並勾選同意。",aiSending:"分析中…",aiFail:"連唔到所選 Agent（可能未開本地服務、Key 未填或瀏覽器跨域限制）。本機分析仍然可用，冇資料被送出成功。",keysCleared:"所有 Key 已清除。",reportTitle:"家長週報",hello:"你好！今個星期",didWell:"做得好嘅地方",nextStep:"下一步小步",homeFun:"屋企 5 分鐘小活動",reviewPlan:"重溫小計劃",teacherWord:"老師一句話",closing:"唔使同其他小朋友比較。短短哋、開心做，就係最好嘅進步。",strongApp:"最有信心",gentleApp:"慢慢嚟嘅範疇",weekPractice:"今週練習",totalStars:"累積星星",homeTipDefault:"揀一個生活小任務一齊做，做完畀一個具體讚賞。",localAiTitle:"本機分析（零上傳）",nextWeek:"下星期建議",balance:"平衡安排",supportTip:"支援提示"},
+"zh-Hans":{skip:"跳到主要内容",title:"学伴桥 LearnBridge Hub",subtitle:"SEN／儿童学习机构后台 — 老师派功课、全班进度、家长周报",privacyPill:"本机优先 · 零收集 · 永不卖广告",demoPill:"示范资料（化名）",lang:"语言",a11y:"无障碍",fontSize:"字体大小",contrast:"高对比",motion:"减少动画",calm:"低刺激（柔和）",a11yNote:"支持键盘操作、屏幕阅读器标签与朗读（视装置语音而定）。",tabToday:"今日总览",tabAssign:"派功课",tabProgress:"全班进度",tabReport:"家长周报",tabAdvanced:"进阶管理",todayH:"今日，一眼看清",todayP:"不排名、不扣星、不制造压力。只看谁值得多陪伴、哪份功课要跟进。",dueH:"快到期／待跟进功课",goAssign:"派一份新功课",careH:"值得多陪伴的小朋友",careP:"按“重温到期＋最近未练习”温和提示，不是成绩排名。",appsH:"六个学习 App",appsP:"点一个 App，就可以直接派相关功课。进度由老师／家长导入或手动记录，不会自动收集儿童资料。",assignH:"派功课（三步）",step1:"第 1 步：选 App 和活动",preset:"活动范本",assignTitle:"功课名称（可改）",step2:"第 2 步：给谁做",grpAll:"全班",grpSupport:"需要朗读／大字支持",grpPick:"自选小朋友",step3:"第 3 步：时间和支持",dueDate:"完成日期",minutes:"建议分钟（短而好）",accom:"支持安排",note:"给家长的一句话（可选）",createAssign:"派出去",assignListH:"已派功课",assignListP:"点小朋友名牌可以标记完成／未完成；完成只加星，永不扣分。",childPreviewH:"小朋友看到的样子（预览）",progressH:"全班进度",progressP:"看全班哪个范畴最有信心、哪里要慢慢来；不显示排名。",studentsH:"每位小朋友（化名）",recordH:"记录一次练习（进阶）",student:"小朋友",recMinutes:"练习分钟",recStars:"新增星星（只加不减）",recordBtn:"记录并安排 1／3／7 日重温",reportH:"家长周报",reportP:"先讲做得好的地方，再给一个 5 分钟亲子小活动。不比较其他小朋友。",teacherNote:"老师一句话（可选）",genReport:"生成周报",readAloud:"朗读",copy:"复制文字",download:"下载",print:"打印",aiH:"AI 分析（家长／老师区）",aiP:"无 Key 也能用：本机规则分析零上传。可选自带最多 5 个 Agent，免费和本地优先；Key 只存这部装置，导出自动剔除。",localAi:"用本机分析（推荐）",agentH:"自带 AI Agent（最多 5 个）",aiPreview:"送出前预览（匿名汇总，不含姓名／化名）",aiConfirm:"我已看过预览，同意送去我选的 Agent",refreshPreview:"更新预览",sendAi:"送去所选 Agent 分析",clearKeys:"清除所有 Key",manageH:"班级管理",pseudoWarn:"私隐：请只用化名／编号，不要输入儿童全名、身份证、相片或联络资料。所有资料只存这部装置浏览器。",newNick:"新增小朋友化名",level:"程度",addStudent:"加入班级",dataH:"备份／导入／导出",exportJson:"导出备份 JSON（剔除 Key）",exportCsv:"导出进度 CSV",importJson:"导入备份",csvIn:"批量加入（每行：化名,程度）",importCsv:"批量加入",dangerH:"重设",resetDemo:"还原示范资料",wipeAll:"删除本机所有资料",compareH:"产品比较（摘要）",compareNote:"完整比较、定位和平台建议见仓库 docs/。价格与功能以各产品官方最新公布为准。",footer1:"学伴桥 LearnBridge Hub v1.0.0（工作名，公开品牌前查商标／域名／社交账号）· 首次开启需要网络，之后可离线使用核心功能。",footer2:"儿童永不卖广告 · 零追踪 · 资料只存装置 · AI 分析只在家长／老师进阶区",simpleMode:"一般模式",advMode:"进阶模式",toAdv:"切去进阶模式",toSimple:"切去一般模式",offline:"首次开启需要网络载入；之后核心功能可离线使用。所有班级资料只存这部装置，不上传、不追踪、没有广告。",students:"位小朋友",openAssign:"份功课未完成",reviewDue:"个重温到期",weekStars:"今周新增星星",none:"暂时没有，慢慢来就好。",due:"完成日期",doneCount:"已完成",assignDone:"已派出去，老师辛苦了！",pickOne:"请至少选一位小朋友。",todayOne:"今日只做一件事",mins:"分钟",rest:"累了就休息，明天再来也可以。",confidence:"全班信心",stars:"星星",mastery:"掌握",last:"最近练习",support:"支持",goal:"小目标",recorded:"已记录，星星只升不跌。",copied:"已复制。",added:"已加入。",needNick:"请输入化名。",confirmWipe:"确定删除本机所有班级资料？这个动作不可以复原。",confirmReset:"还原示范资料会取代现有本机资料，确定？",confirmImport:"导入会取代现有本机资料，确定？",badFile:"档案格式不对，没有导入任何资料。",imported:"导入完成。",wiped:"已删除本机资料。",aiNeedConfirm:"请先看预览并勾选同意。",aiSending:"分析中…",aiFail:"连不到所选 Agent（可能未开本地服务、Key 未填或浏览器跨域限制）。本机分析仍然可用，没有资料被成功送出。",keysCleared:"所有 Key 已清除。",reportTitle:"家长周报",hello:"你好！这个星期",didWell:"做得好的地方",nextStep:"下一步小步",homeFun:"家里 5 分钟小活动",reviewPlan:"重温小计划",teacherWord:"老师一句话",closing:"不用和其他小朋友比较。短短的、开心做，就是最好的进步。",strongApp:"最有信心",gentleApp:"慢慢来的范畴",weekPractice:"今周练习",totalStars:"累积星星",homeTipDefault:"选一个生活小任务一起做，做完给一个具体赞赏。",localAiTitle:"本机分析（零上传）",nextWeek:"下星期建议",balance:"平衡安排",supportTip:"支持提示"},
+"en":{skip:"Skip to main content",title:"LearnBridge Hub 學伴橋",subtitle:"SEN / children's learning centre dashboard — assignments, class progress, parent weekly reports",privacyPill:"Local-first · Zero collection · Never any ads",demoPill:"Demo data (pseudonyms)",lang:"Language",a11y:"Accessibility",fontSize:"Font size",contrast:"High contrast",motion:"Reduce motion",calm:"Low stimulation",a11yNote:"Keyboard friendly, screen-reader labels, and read-aloud (depends on device voices).",tabToday:"Today",tabAssign:"Assign",tabProgress:"Class progress",tabReport:"Parent report",tabAdvanced:"Advanced",todayH:"Today at a glance",todayP:"No ranking, no star deductions, no pressure. Just who could use extra company and what needs follow-up.",dueH:"Due soon / follow-up",goAssign:"Assign new homework",careH:"Children who could use extra company",careP:"Gentle hints from reviews due and recent practice — never a ranking.",appsH:"Six learning apps",appsP:"Tap an app to assign related homework. Progress is imported or recorded by adults; nothing is collected automatically.",assignH:"Assign homework (3 steps)",step1:"Step 1: Choose app and activity",preset:"Activity template",assignTitle:"Homework title (editable)",step2:"Step 2: Who is it for",grpAll:"Whole class",grpSupport:"Needs read-aloud / large text",grpPick:"Choose children",step3:"Step 3: Time and support",dueDate:"Due date",minutes:"Suggested minutes (short is good)",accom:"Support arrangements",note:"One line for parents (optional)",createAssign:"Assign it",assignListH:"Assigned homework",assignListP:"Tap a child's tag to mark done / not yet. Done only adds stars, never deducts.",childPreviewH:"What the child sees (preview)",progressH:"Class progress",progressP:"See where the class feels confident and where to go slowly. No ranking shown.",studentsH:"Each child (pseudonym)",recordH:"Record a practice session (advanced)",student:"Child",recMinutes:"Practice minutes",recStars:"New stars (only ever added)",recordBtn:"Record + schedule 1/3/7-day reviews",reportH:"Parent weekly report",reportP:"Start with what went well, then one 5-minute family activity. No comparison with other children.",teacherNote:"One line from the teacher (optional)",genReport:"Generate report",readAloud:"Read aloud",copy:"Copy text",download:"Download",print:"Print",aiH:"AI analysis (parent / teacher area)",aiP:"Works with no key: on-device rule analysis, zero upload. Optionally bring up to 5 agents, free and local first; keys stay on this device and are excluded from exports.",localAi:"Use on-device analysis (recommended)",agentH:"Bring your own AI agents (up to 5)",aiPreview:"Preview before sending (anonymous aggregate, no names)",aiConfirm:"I have read the preview and agree to send it to my chosen agent",refreshPreview:"Refresh preview",sendAi:"Send to selected agent",clearKeys:"Clear all keys",manageH:"Class management",pseudoWarn:"Privacy: use pseudonyms / codes only. Never enter a child's full name, ID, photo or contact details. Everything stays in this device's browser.",newNick:"New child pseudonym",level:"Level",addStudent:"Add to class",dataH:"Backup / import / export",exportJson:"Export backup JSON (keys excluded)",exportCsv:"Export progress CSV",importJson:"Import backup",csvIn:"Bulk add (one per line: pseudonym,level)",importCsv:"Bulk add",dangerH:"Reset",resetDemo:"Restore demo data",wipeAll:"Delete all local data",compareH:"Product comparison (summary)",compareNote:"Full comparison, positioning and platform advice are in the repo docs/. Prices and features follow each product's official announcements.",footer1:"LearnBridge Hub v1.0.0 (working name; check trademark/domain/social before public branding) · First open needs network; core features then work offline.",footer2:"Never ads for children · Zero tracking · Data stays on device · AI analysis only in the parent/teacher advanced area",simpleMode:"Simple mode",advMode:"Advanced mode",toAdv:"Switch to advanced",toSimple:"Switch to simple",offline:"First open needs network to load; core features then work offline. All class data stays on this device — no upload, no tracking, no ads.",students:"children",openAssign:"assignments not finished",reviewDue:"reviews due",weekStars:"new stars this week",none:"Nothing for now — slowly is fine.",due:"Due",doneCount:"done",assignDone:"Assigned. Thank you, teacher!",pickOne:"Please choose at least one child.",todayOne:"Just one thing today",mins:"minutes",rest:"Rest when tired; tomorrow is fine too.",confidence:"Class confidence",stars:"stars",mastery:"mastery",last:"last practice",support:"support",goal:"small goal",recorded:"Recorded. Stars only ever go up.",copied:"Copied.",added:"Added.",needNick:"Please enter a pseudonym.",confirmWipe:"Delete all local class data? This cannot be undone.",confirmReset:"Restoring demo data replaces current local data. Continue?",confirmImport:"Importing replaces current local data. Continue?",badFile:"That file format is not right; nothing was imported.",imported:"Import complete.",wiped:"Local data deleted.",aiNeedConfirm:"Please read the preview and tick consent first.",aiSending:"Analysing…",aiFail:"Could not reach the selected agent (local service off, missing key, or browser CORS limit). On-device analysis still works; nothing was successfully sent.",keysCleared:"All keys cleared.",reportTitle:"Parent weekly report",hello:"Hello! This week",didWell:"What went well",nextStep:"Next small step",homeFun:"5-minute family activity",reviewPlan:"Review plan",teacherWord:"From the teacher",closing:"No need to compare with other children. Short and happy is real progress.",strongApp:"Most confident",gentleApp:"Take-it-slowly area",weekPractice:"Practice this week",totalStars:"Total stars",homeTipDefault:"Pick one small everyday task to do together, then give one specific praise.",localAiTitle:"On-device analysis (zero upload)",nextWeek:"Next week suggestion",balance:"Balanced plan",supportTip:"Support tip"}
+};
+const APPS=[
+{id:"cangjie",ico:"⌨",color:"#0f766e",name:{"zh-Hant":"倉頡及速成小特工","zh-Hans":"仓颉及速成小特工",en:"Cangjie & Sucheng Little Agent"},skill:{"zh-Hant":"中文輸入法","zh-Hans":"中文输入法",en:"Chinese input"},presets:[{"zh-Hant":"字根家族小任務（5 個字）","zh-Hans":"字根家族小任务（5 个字）",en:"Radical family mini-task (5 characters)"},{"zh-Hant":"速成首尾碼練習","zh-Hans":"速成首尾码练习",en:"Sucheng first-last code practice"},{"zh-Hant":"生活詞語打字卡","zh-Hans":"生活词语打字卡",en:"Everyday words typing card"}]},
+{id:"history",ico:"🏺",color:"#b45309",name:{"zh-Hant":"小小歷史探索家","zh-Hans":"小小历史探索家",en:"Little History Explorer"},skill:{"zh-Hant":"歷史故事","zh-Hans":"历史故事",en:"History stories"},presets:[{"zh-Hant":"聽一個人物故事＋講返一句","zh-Hans":"听一个人物故事＋讲回一句",en:"Listen to a story + retell one line"},{"zh-Hant":"古今生活對照卡","zh-Hans":"古今生活对照卡",en:"Then-and-now life cards"},{"zh-Hant":"香港本地歷史小探索","zh-Hans":"香港本地历史小探索",en:"Hong Kong local history mini-explore"}]},
+{id:"mall",ico:"🛒",color:"#be185d",name:{"zh-Hant":"快樂小商場","zh-Hans":"快乐小商场",en:"Happy Mini Mall"},skill:{"zh-Hant":"港幣購物找續","zh-Hans":"港币购物找续",en:"HK money & change"},presets:[{"zh-Hant":"買兩樣嘢，練習畀錢","zh-Hans":"买两样东西，练习给钱",en:"Buy two items, practise paying"},{"zh-Hant":"認識硬幣大細","zh-Hans":"认识硬币大小",en:"Know the coins"},{"zh-Hant":"八達通增值小任務","zh-Hans":"八达通增值小任务",en:"Octopus top-up mini-task"}]},
+{id:"bible",ico:"✦",color:"#6d28d9",name:{"zh-Hant":"聖經小精靈冒險島","zh-Hans":"圣经小精灵冒险岛",en:"Bible Quest"},skill:{"zh-Hant":"聖經故事","zh-Hans":"圣经故事",en:"Bible stories"},presets:[{"zh-Hant":"聽一個故事＋記一句金句","zh-Hans":"听一个故事＋记一句金句",en:"One story + one verse"},{"zh-Hant":"精靈小屋照顧任務","zh-Hans":"精灵小屋照顾任务",en:"Sprite home care task"},{"zh-Hant":"親子感恩小分享","zh-Hans":"亲子感恩小分享",en:"Family gratitude sharing"}]},
+{id:"clock",ico:"🕐",color:"#0369a1",name:{"zh-Hant":"快樂時鐘樂園","zh-Hans":"快乐时钟乐园",en:"Happy Clock Land"},skill:{"zh-Hant":"睇時間","zh-Hans":"看时间",en:"Telling time"},presets:[{"zh-Hant":"整點時間小遊戲","zh-Hans":"整点时间小游戏",en:"O'clock mini-game"},{"zh-Hant":"我嘅一日時間表","zh-Hans":"我的一日时间表",en:"My daily timetable"},{"zh-Hant":"半點同刻鐘練習","zh-Hans":"半点和刻钟练习",en:"Half past & quarter practice"}]},
+{id:"numbers",ico:"🔢",color:"#15803d",name:{"zh-Hant":"奇幻數字探險樂園","zh-Hans":"奇幻数字探险乐园",en:"Magic Number Park"},skill:{"zh-Hant":"數字 1–100","zh-Hans":"数字 1–100",en:"Numbers 1–100"},presets:[{"zh-Hant":"十格陣數一數","zh-Hans":"十格阵数一数",en:"Ten-frame counting"},{"zh-Hant":"英文數字跟讀","zh-Hans":"英文数字跟读",en:"English numbers read-along"},{"zh-Hant":"生活數字尋寶","zh-Hans":"生活数字寻宝",en:"Everyday numbers treasure hunt"}]}
+];
+const ACCOM=[{id:"read",t:{"zh-Hant":"廣東話朗讀","zh-Hans":"朗读","en":"Read-aloud"}},{id:"big",t:{"zh-Hant":"大字大掣","zh-Hans":"大字大按钮",en:"Large text & buttons"}},{id:"calm",t:{"zh-Hant":"低刺激／減少動畫","zh-Hans":"低刺激／减少动画",en:"Low stimulation"}},{id:"hint",t:{"zh-Hant":"三級提示","zh-Hans":"三级提示",en:"3-level hints"}},{id:"rest",t:{"zh-Hant":"隨時休息","zh-Hans":"随时休息",en:"Rest anytime"}},{id:"parent",t:{"zh-Hant":"家長陪同","zh-Hans":"家长陪同",en:"Parent together"}}];
+const SUPPORT=ACCOM.slice(0,4);
+const HOME_TIPS={cangjie:{"zh-Hant":"喺街牌或餐牌揀一個字，一齊估下佢嘅字根。","zh-Hans":"在街牌或餐牌选一个字，一起猜它的字根。",en:"Pick one character on a sign or menu and guess its radicals together."},history:{"zh-Hant":"講一個屋企人細個嘅小故事，畀小朋友講返最記得嘅一句。","zh-Hans":"讲一个家人小时候的小故事，让小朋友讲回最记得的一句。",en:"Tell a small childhood story from the family; let your child retell the line they remember."},mall:{"zh-Hant":"用真硬幣玩一次小買賣，慢慢數找續。","zh-Hans":"用真硬币玩一次小买卖，慢慢数找续。",en:"Play shop once with real coins and count the change slowly."},bible:{"zh-Hant":"一齊講一句感恩嘅說話，再讀一次今週金句。","zh-Hans":"一起讲一句感恩的话，再读一次今周金句。",en:"Say one thank-you together, then read this week's verse once more."},clock:{"zh-Hant":"指住屋企個鐘，問下而家係幾點、之後做乜。","zh-Hans":"指着家里的钟，问下现在几点、之后做什么。",en:"Point at a clock at home: what time is it, and what happens next?"},numbers:{"zh-Hant":"數下枱面有幾多件物件，再用英文講一次。","zh-Hans":"数下桌面有多少件物件，再用英文讲一次。",en:"Count objects on the table, then say the number in English."}};
+const AGENT_PRESETS=[
+{id:"ollama",label:"Ollama（本地 · 免費 · 唔上傳）",url:"http://localhost:11434/v1",model:"llama3.1",local:true,guide:"安裝 Ollama 後下載模型；如瀏覽器連唔到，要設定 OLLAMA_ORIGINS 容許呢個網站來源。"},
+{id:"lmstudio",label:"LM Studio（本地 · 免費 · 唔上傳）",url:"http://localhost:1234/v1",model:"local-model",local:true,guide:"喺 LM Studio 開 Local Server 並載入模型，開啟 CORS。"},
+{id:"jan",label:"Jan（本地 · 免費 · 唔上傳）",url:"http://localhost:1337/v1",model:"jan-model",local:true,guide:"喺 Jan 開啟本地 API server 後使用。"},
+{id:"gpt4all",label:"GPT4All（本地 · 免費 · 唔上傳）",url:"http://localhost:4891/v1",model:"gpt4all",local:true,guide:"喺 GPT4All 設定開啟 Local API server。"},
+{id:"llamacpp",label:"llama.cpp（本地 · 免費 · 唔上傳）",url:"http://localhost:8080/v1",model:"local-model",local:true,guide:"用 llama-server 啟動並容許跨域來源。"},
+{id:"groq",label:"Groq（雲端免費額度 · 唔綁卡優先）",url:"https://api.groq.com/openai/v1",model:"llama-3.3-70b-versatile",local:false,guide:"去 Groq 官方網站免費申請 API Key；額度同條款以官方為準。只會送匿名彙總。"},
+{id:"openrouter",label:"OpenRouter（雲端免費模型）",url:"https://openrouter.ai/api/v1",model:"meta-llama/llama-3.3-70b-instruct:free",local:false,guide:"去 OpenRouter 官方網站申請 Key，揀標示 free 嘅模型；只會送匿名彙總。"},
+{id:"custom",label:"自訂 OpenAI 相容 Endpoint（付費可選，明示收費）",url:"",model:"",local:false,guide:"付費供應商費用自付；申請前睇清收費、私隱同地區付款方式。"}
+];
+let lang=localStorage.getItem("lb_lang")||"zh-Hant";
+let mode=localStorage.getItem("lb_mode")||"simple";
+let selectedApp="numbers";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const t=k=>(T[lang]&&T[lang][k])||T["zh-Hant"][k]||k;
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const todayStr=()=>new Date().toISOString().slice(0,10);
+const addDays=(d,n)=>{const x=new Date(d+"T00:00:00");x.setDate(x.getDate()+n);return x.toISOString().slice(0,10)};
+function seed(){
+ const nick=["星星01","月亮02","太陽03","彩虹04","小樹05","海浪06","花花07","雲朵08"];
+ const lv=["P1","P2","K3","P2","P1","P3","K2","P2"];
+ const sup=[["read","big"],["hint"],["read","calm"],["big"],["calm","hint"],["read"],["big","calm"],["hint"]];
+ const goals={"zh-Hant":"自己完成一次 8 分鐘練習","zh-Hans":"自己完成一次 8 分钟练习",en:"Finish one 8-minute practice independently"};
+ const students=nick.map((n,i)=>{
+  const progress={};
+  APPS.forEach((a,j)=>{const m=Math.max(15,Math.min(92,38+((i*13+j*17)%55)));progress[a.id]={mastery:m,stars:Math.round(m/4)+((i+j)%5),minutes:20+((i*7+j*11)%70),weekStars:(i+j)%6,last:addDays(todayStr(),-((i+j)%6)),review:addDays(todayStr(),((i*2+j)%5)-2)};});
+  return{id:"s"+(i+1),nick:n,level:lv[i],support:sup[i],goal:goals,progress};
+ });
+ const assignments=[
+  {id:"a1",app:"numbers",title:APPS[5].presets[0],due:addDays(todayStr(),1),minutes:8,accom:["read","hint","rest"],note:"",targets:students.map(s=>s.id),done:{s1:1,s2:1,s3:1,s5:1,s7:1}},
+  {id:"a2",app:"clock",title:APPS[4].presets[1],due:addDays(todayStr(),3),minutes:6,accom:["big","rest"],note:"",targets:students.map(s=>s.id),done:{s2:1,s4:1}},
+  {id:"a3",app:"mall",title:APPS[2].presets[0],due:addDays(todayStr(),5),minutes:10,accom:["hint","parent","rest"],note:"",targets:["s1","s3","s5","s7"],done:{}}
+ ];
+ return{version:1,className:"P1–P3 愛心班（示範）",students,assignments};
+}
+let state;
+try{state=JSON.parse(localStorage.getItem("lb_state_v1"))||seed()}catch(e){state=seed()}
+function save(){localStorage.setItem("lb_state_v1",JSON.stringify(state))}
+save();
+const appById=id=>APPS.find(a=>a.id===id)||APPS[0];
+const stuById=id=>state.students.find(s=>s.id===id);
+function applyLang(){
+ document.documentElement.lang=lang==="en"?"en":lang;
+ $$("[data-i18n]").forEach(el=>{el.textContent=t(el.dataset.i18n)});
+ $("#langSel").value=lang;$("#offlineNote").textContent=t("offline");
+ updateModeBtn();renderAll();
+}
+function updateModeBtn(){
+ document.body.classList.toggle("simple",mode==="simple");
+ const b=$("#modeBtn");b.textContent=mode==="simple"?t("toAdv"):t("toSimple");b.setAttribute("aria-pressed",mode==="advanced");
+ if(mode==="simple"&&$("#view-advanced").classList.contains("active"))showView("today");
+}
+function showView(v){
+ $$("section.view").forEach(s=>s.classList.toggle("active",s.id==="view-"+v));
+ $$("nav.tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.view===v));
+ window.scrollTo({top:0,behavior:document.body.classList.contains("reduce-motion")?"auto":"smooth"});
+}
+function appCard(a,pressed){
+ return `<button type="button" class="app-card" data-app="${a.id}" aria-pressed="${pressed}"><span class="ico" aria-hidden="true">${a.ico}</span><b>${esc(a.name[lang])}</b><span class="muted">${esc(a.skill[lang])}</span><br><span class="chip">${t("confidence")} ${classMastery(a.id)}%</span></button>`;
+}
+function classMastery(appId){
+ if(!state.students.length)return 0;
+ return Math.round(state.students.reduce((s,x)=>s+(x.progress[appId]?.mastery||0),0)/state.students.length);
+}
+function reviewDueCount(){
+ const td=todayStr();let n=0;
+ state.students.forEach(s=>APPS.forEach(a=>{if((s.progress[a.id]?.review||"9999")<=td)n++}));
+ return n;
+}
+function renderStats(){
+ const open=state.assignments.filter(a=>Object.keys(a.done).length<a.targets.length).length;
+ const week=state.students.reduce((s,x)=>s+APPS.reduce((q,a)=>q+(x.progress[a.id]?.weekStars||0),0),0);
+ $("#statGrid").innerHTML=[[state.students.length,t("students")],[open,t("openAssign")],[reviewDueCount(),t("reviewDue")],["★ "+week,t("weekStars")]].map(([n,l])=>`<div class="stat"><b>${n}</b>${esc(l)}</div>`).join("");
+ const due=[...state.assignments].sort((a,b)=>a.due.localeCompare(b.due)).slice(0,4);
+ $("#dueList").innerHTML=due.length?due.map(a=>`<p><b>${esc(a.title[lang]||a.title["zh-Hant"])}</b><br><span class="muted">${esc(appById(a.app).name[lang])} · ${t("due")} ${a.due} · ${t("doneCount")} ${Object.keys(a.done).length}/${a.targets.length}</span></p>`).join(""):`<p>${t("none")}</p>`;
+ const td=todayStr();
+ const care=state.students.map(s=>{
+   let score=0;APPS.forEach(a=>{const p=s.progress[a.id];if(p){if(p.review<=td)score+=2;if(p.last<addDays(td,-4))score+=1}});
+   return{s,score};
+ }).filter(x=>x.score>=4).sort((a,b)=>a.s.nick.localeCompare(b.s.nick)).slice(0,4);
+ $("#careList").innerHTML=care.length?care.map(({s})=>`<p><b>${esc(s.nick)}</b> <span class="chip">${esc(s.level)}</span><br><span class="muted small">${s.support.map(id=>esc((SUPPORT.find(x=>x.id===id)?.t[lang])||id)).join(" · ")}</span></p>`).join(""):`<p>${t("none")}</p>`;
+ $("#appGrid").innerHTML=APPS.map(a=>appCard(a,false)).join("");
+ $$("#appGrid [data-app]").forEach(b=>b.onclick=()=>{selectedApp=b.dataset.app;showView("assign");renderAssignForm()});
+}
+function renderAssignForm(){
+ $("#assignApps").innerHTML=APPS.map(a=>appCard(a,a.id===selectedApp)).join("");
+ $$("#assignApps [data-app]").forEach(b=>b.onclick=()=>{selectedApp=b.dataset.app;renderAssignForm()});
+ const a=appById(selectedApp);
+ $("#presetSel").innerHTML=a.presets.map((p,i)=>`<option value="${i}">${esc(p[lang])}</option>`).join("");
+ if(!$("#assignTitle").dataset.touched)$("#assignTitle").value=a.presets[0][lang];
+ $("#pickList").innerHTML=state.students.map(s=>`<label><input type="checkbox" class="pickStu" value="${s.id}"> ${esc(s.nick)}</label>`).join("");
+ $("#accomChecks").innerHTML=ACCOM.map(x=>`<label><input type="checkbox" class="accom" value="${x.id}" ${["read","hint","rest"].includes(x.id)?"checked":""}> ${esc(x.t[lang])}</label>`).join("");
+ if(!$("#dueDate").value)$("#dueDate").value=addDays(todayStr(),2);
+ renderAssignments();renderChildPreview();
+}
+function renderAssignments(){
+ const list=[...state.assignments].sort((a,b)=>a.due.localeCompare(b.due));
+ $("#assignList").innerHTML=list.length?list.map(a=>`
+  <div style="border-top:1px solid var(--line);padding:18px 0">
+   <div class="row"><div class="grow"><b>${esc(a.title[lang]||a.title["zh-Hant"])}</b><br>
+   <span class="muted">${esc(appById(a.app).name[lang])} · ${t("due")} ${a.due} · ${a.minutes} ${t("mins")} · ${t("doneCount")} ${Object.keys(a.done).length}/${a.targets.length}</span>
+   ${a.note?`<br><span class="small">💬 ${esc(a.note)}</span>`:""}</div>
+   <button class="btn secondary" data-del="${a.id}" aria-label="delete">✕</button></div>
+   <div>${a.targets.map(id=>{const s=stuById(id);if(!s)return"";const done=!!a.done[id];return `<button type="button" class="chip ${done?"done":"todo"}" data-toggle="${a.id}:${id}" aria-pressed="${done}" style="border:none;cursor:pointer;min-height:44px;padding:8px 16px">${done?"★":"○"} ${esc(s.nick)}</button>`}).join("")}</div>
+  </div>`).join(""):`<p>${t("none")}</p>`;
+ $$("[data-toggle]").forEach(b=>b.onclick=()=>{
+   const [aid,sid]=b.dataset.toggle.split(":");const a=state.assignments.find(x=>x.id===aid);if(!a)return;
+   if(a.done[sid])delete a.done[sid];else{a.done[sid]=1;const s=stuById(sid);if(s&&s.progress[a.app]){s.progress[a.app].stars+=2;s.progress[a.app].weekStars+=2;s.progress[a.app].last=todayStr()}}
+   save();renderAll();
+ });
+ $$("[data-del]").forEach(b=>b.onclick=()=>{state.assignments=state.assignments.filter(x=>x.id!==b.dataset.del);save();renderAll()});
+}
+function renderChildPreview(){
+ const a=[...state.assignments].sort((x,y)=>x.due.localeCompare(y.due))[0];
+ $("#childPreview").innerHTML=a?`<div class="stat" style="text-align:center;padding:34px"><div style="font-size:3rem" aria-hidden="true">${appById(a.app).ico}</div><h3>${t("todayOne")}</h3><p style="font-size:1.3rem"><b>${esc(a.title[lang]||a.title["zh-Hant"])}</b></p><p>${a.minutes} ${t("mins")} · ${t("rest")}</p><button class="btn" type="button">${lang==="en"?"Start slowly":lang==="zh-Hans"?"慢慢开始":"慢慢開始"}</button></div>`:`<p>${t("none")}</p>`;
+}
+function renderProgress(){
+ $("#appBars").innerHTML=APPS.map(a=>{const m=classMastery(a.id);return `<div class="row" style="margin:16px 0"><div class="grow"><b>${a.ico} ${esc(a.name[lang])}</b> <span class="muted">${esc(a.skill[lang])}</span><div class="bar" role="progressbar" aria-valuenow="${m}" aria-valuemin="0" aria-valuemax="100" aria-label="${esc(a.name[lang])}"><i style="width:${m}%"></i></div></div><b>${m}%</b></div>`}).join("");
+ $("#studentTable").innerHTML=`<div style="overflow-x:auto"><table><thead><tr><th>${t("student")}</th><th>${t("strongApp")}</th><th>${t("gentleApp")}</th><th>★ ${t("totalStars")}</th><th>${t("support")}</th></tr></thead><tbody>${
+  [...state.students].sort((a,b)=>a.nick.localeCompare(b.nick)).map(s=>{
+   const sorted=[...APPS].sort((x,y)=>(s.progress[y.id]?.mastery||0)-(s.progress[x.id]?.mastery||0));
+   const stars=APPS.reduce((q,a)=>q+(s.progress[a.id]?.stars||0),0);
+   return `<tr><td><b>${esc(s.nick)}</b><br><span class="muted small">${esc(s.level)} · ${t("goal")}：${esc(s.goal[lang]||s.goal["zh-Hant"])}</span></td><td>${esc(sorted[0].name[lang])}<br><span class="muted">${s.progress[sorted[0].id].mastery}%</span></td><td>${esc(sorted[5].name[lang])}<br><span class="muted">${s.progress[sorted[5].id].mastery}%</span></td><td>★ ${stars}</td><td>${s.support.map(id=>`<span class="chip">${esc(SUPPORT.find(x=>x.id===id)?.t[lang]||id)}</span>`).join("")}</td></tr>`;
+  }).join("")}</tbody></table></div>`;
+ const opts=state.students.map(s=>`<option value="${s.id}">${esc(s.nick)}（${esc(s.level)}）</option>`).join("");
+ ["#recStudent","#reportStudent"].forEach(sel=>{const el=$(sel);const v=el.value;el.innerHTML=opts;if(v)el.value=v});
+ $("#recApp").innerHTML=APPS.map(a=>`<option value="${a.id}">${esc(a.name[lang])}</option>`).join("");
+}
+function reportText(s){
+ const sorted=[...APPS].sort((x,y)=>(s.progress[y.id]?.mastery||0)-(s.progress[x.id]?.mastery||0));
+ const strong=sorted[0],gentle=sorted[5];
+ const weekMin=APPS.reduce((q,a)=>q+Math.min(30,s.progress[a.id]?.minutes||0),0);
+ const weekStars=APPS.reduce((q,a)=>q+(s.progress[a.id]?.weekStars||0),0);
+ const totalStars=APPS.reduce((q,a)=>q+(s.progress[a.id]?.stars||0),0);
+ const note=$("#teacherNote").value.trim();
+ const lines=[
+  `🌉 ${t("title")} — ${t("reportTitle")}`,
+  `${s.nick}（${s.level}）· ${todayStr()}`,
+  ``,
+  `${t("hello")}，${s.nick} ${lang==="en"?"practised gently and kept going.":lang==="zh-Hans"?"有慢慢练习、没有放弃。":"有慢慢練習、冇放棄。"}`,
+  ``,
+  `★ ${t("didWell")}`,
+  `· ${t("strongApp")}：${strong.name[lang]}（${t("mastery")} ${s.progress[strong.id].mastery}%）`,
+  `· ${t("weekPractice")}：${weekMin} ${t("mins")} · ${t("weekStars")} ★ ${weekStars} · ${t("totalStars")} ★ ${totalStars}`,
+  ``,
+  `🌱 ${t("nextStep")}`,
+  `· ${t("gentleApp")}：${gentle.name[lang]}，${lang==="en"?"just 5–8 minutes, with hints on.":lang==="zh-Hans"?"每次 5–8 分钟，开着提示就好。":"每次 5–8 分鐘，開住提示就好。"}`,
+  `· ${t("goal")}：${s.goal[lang]||s.goal["zh-Hant"]}`,
+  ``,
+  `🏠 ${t("homeFun")}`,
+  HOME_TIPS[gentle.id][lang]||t("homeTipDefault"),
+  ``,
+  `🔁 ${t("reviewPlan")}`,
+  lang==="en"?"Short reviews after 1, 3 and 7 days. Rest anytime; stars never go down.":lang==="zh-Hans"?"1 日、3 日、7 日后短短重温。随时休息，星星永不减少。":"1 日、3 日、7 日後短短重溫。隨時休息，星星永不減少。"
+ ];
+ if(note)lines.push(``,`💬 ${t("teacherWord")}：${note}`);
+ lines.push(``,t("closing"));
+ return lines.join("\n");
+}
+function renderReport(){
+ const s=stuById($("#reportStudent").value)||state.students[0];
+ $("#reportBox").textContent=s?reportText(s):t("none");
+}
+function aggregate(){
+ const perApp=APPS.map(a=>({app:a.name.en,mastery:classMastery(a.id),reviewDue:state.students.filter(s=>(s.progress[a.id]?.review||"9999")<=todayStr()).length}));
+ const supportCounts={};state.students.forEach(s=>s.support.forEach(id=>supportCounts[id]=(supportCounts[id]||0)+1));
+ return{students:state.students.length,openAssignments:state.assignments.filter(a=>Object.keys(a.done).length<a.targets.length).length,reviewDue:reviewDueCount(),perApp,supportCounts,levels:state.students.reduce((m,s)=>{m[s.level]=(m[s.level]||0)+1;return m},{})};
+}
+function localAnalysis(){
+ const agg=aggregate();
+ const sorted=[...APPS].sort((a,b)=>classMastery(b.id)-classMastery(a.id));
+ const strong=sorted[0],gentle=sorted[5];
+ const plan=[gentle,sorted[4],strong].map((a,i)=>`${lang==="en"?"Day":lang==="zh-Hans"?"第":"第"} ${[1,3,5][i]}${lang==="en"?"":" 日"}：${a.name[lang]} 5–8 ${t("mins")}`).join("；");
+ return `<div class="notice ok"><h3>🤖 ${t("localAiTitle")}</h3>
+ <p><b>${t("strongApp")}：</b>${esc(strong.name[lang])}（${classMastery(strong.id)}%）· <b>${t("gentleApp")}：</b>${esc(gentle.name[lang])}（${classMastery(gentle.id)}%）</p>
+ <p><b>${t("reviewDue")}：</b>${agg.reviewDue} · <b>${t("openAssign")}：</b>${agg.openAssignments}</p>
+ <p><b>${t("nextWeek")}（${t("balance")}）：</b>${esc(plan)}。${t("rest")}</p>
+ <p><b>${t("supportTip")}：</b>${lang==="en"?"Keep hints and read-aloud on for the gentle area; praise one specific effort, never compare children.":lang==="zh-Hans"?"慢慢来的范畴开着提示和朗读；赞赏一个具体努力，永不比较小朋友。":"慢慢嚟嘅範疇開住提示同朗讀；讚賞一個具體努力，永不比較小朋友。"}</p></div>`;
+}
+function agentGuideText(){
+ if(lang==="en")return "Order: ① Local free (Ollama / LM Studio / Jan / GPT4All / llama.cpp — nothing uploaded, needs your computer) ② Cloud free tiers (Groq / OpenRouter free models, no card first) ③ Paid only if you choose, fees clearly yours. Apply on the provider's official site, paste the key here, test with the anonymous preview. Keys stay on this device (session by default), are excluded from exports, and quota running out simply falls back to on-device analysis — never a paid upsell prompt.";
+ if(lang==="zh-Hans")return "次序：① 本地免费（Ollama／LM Studio／Jan／GPT4All／llama.cpp，完全不上载，要用自己电脑）② 云端免费额度（Groq／OpenRouter 免费模型，不绑卡优先）③ 付费只作可选并明示收费用自付。去供应商官方网站申请，把 Key 贴在这里，用匿名预览测试。Key 只存这部装置（默认只存工作阶段），导出自动剔除；额度用完就降级本机分析，不弹付费升级。";
+ return "次序：① 本地免費（Ollama／LM Studio／Jan／GPT4All／llama.cpp，完全唔上傳，要用自己電腦）② 雲端免費額度（Groq／OpenRouter 免費模型，唔綁卡優先）③ 付費只作可選並明示費用自付。去供應商官方網站申請，將 Key 貼喺呢度，用匿名預覽測試。Key 只存呢部裝置（預設只存工作階段），匯出自動剔除；額度用完就降級本機分析，唔彈付費升級。";
+}
+function renderAgents(){
+ $("#agentGuide").textContent=agentGuideText();
+ const saved=JSON.parse(localStorage.getItem("lb_agents_meta")||"[]");
+ $("#agentSlots").innerHTML=[0,1,2,3,4].map(i=>{
+  const meta=saved[i]||{preset:AGENT_PRESETS[Math.min(i,5)].id,url:"",model:"",remember:false};
+  const key=sessionStorage.getItem("lb_key_"+i)||localStorage.getItem("lb_key_"+i)||"";
+  return `<div style="border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0">
+   <div class="row"><b>Agent ${i+1}</b><label style="margin:0"><input type="radio" name="activeAgent" value="${i}" ${i===0?"checked":""}> ${lang==="en"?"Use this one":lang==="zh-Hans"?"用这个":"用呢個"}</label></div>
+   <label>${lang==="en"?"Provider (free/local first)":lang==="zh-Hans"?"供应商（免费／本地优先）":"供應商（免費／本地優先）"}</label>
+   <select class="agPreset" data-i="${i}">${AGENT_PRESETS.map(p=>`<option value="${p.id}" ${p.id===meta.preset?"selected":""}>${esc(p.label)}</option>`).join("")}</select>
+   <p class="small muted agGuide" data-i="${i}"></p>
+   <div class="grid2">
+    <div><label>Base URL</label><input type="url" class="agUrl" data-i="${i}" value="${esc(meta.url)}" placeholder="http://localhost:11434/v1"></div>
+    <div><label>${lang==="en"?"Model":"模型"}</label><input type="text" class="agModel" data-i="${i}" value="${esc(meta.model)}"></div>
+   </div>
+   <label>API Key ${lang==="en"?"(not needed for local)":lang==="zh-Hans"?"（本地不用填）":"（本地唔使填）"}</label>
+   <input type="password" class="agKey" data-i="${i}" value="${esc(key)}" autocomplete="off" placeholder="sk-…">
+   <div class="checks"><label><input type="checkbox" class="agRemember" data-i="${i}" ${meta.remember?"checked":""}> ${lang==="en"?"Remember on this device":lang==="zh-Hans"?"在这部装置记住":"喺呢部裝置記住"}</label></div>
+  </div>`;
+ }).join("");
+ $$(".agPreset").forEach(sel=>{const upd=()=>{const p=AGENT_PRESETS.find(x=>x.id===sel.value);const i=sel.dataset.i;$(`.agGuide[data-i="${i}"]`).textContent=p.guide;const u=$(`.agUrl[data-i="${i}"]`),m=$(`.agModel[data-i="${i}"]`);if(!u.value)u.value=p.url;if(!m.value)m.value=p.model;saveAgentMeta()};sel.onchange=()=>{const i=sel.dataset.i;$(`.agUrl[data-i="${i}"]`).value="";$(`.agModel[data-i="${i}"]`).value="";upd()};upd()});
+ $$(".agUrl,.agModel,.agRemember").forEach(el=>el.onchange=saveAgentMeta);
+ $$(".agKey").forEach(el=>el.onchange=saveAgentMeta);
+ $("#aiPreview").value=JSON.stringify(aggregate(),null,2);
+}
+function saveAgentMeta(){
+ const meta=[0,1,2,3,4].map(i=>{
+  const preset=$(`.agPreset[data-i="${i}"]`)?.value||"ollama";
+  const url=$(`.agUrl[data-i="${i}"]`)?.value.trim()||"";
+  const model=$(`.agModel[data-i="${i}"]`)?.value.trim()||"";
+  const remember=!!$(`.agRemember[data-i="${i}"]`)?.checked;
+  const key=$(`.agKey[data-i="${i}"]`)?.value||"";
+  sessionStorage.removeItem("lb_key_"+i);localStorage.removeItem("lb_key_"+i);
+  if(key){if(remember)localStorage.setItem("lb_key_"+i,key);else sessionStorage.setItem("lb_key_"+i,key)}
+  return{preset,url,model,remember};
+ });
+ localStorage.setItem("lb_agents_meta",JSON.stringify(meta));
+}
+function renderCompare(){
+ const rows=lang==="en"?[
+  ["LearnBridge Hub (this)","Six SEN apps in one dashboard; no ranking; pseudonyms only; local-first; never ads","Free pilot; centre subscription later (support + training)","No cloud sync yet — honest limit"],
+  ["Seesaw","Portfolios + family sharing, strong in early years","Free tier + school plans","Cloud accounts; not built around these six apps / HK SEN"],
+  ["ClassDojo","Parent messaging + behaviour points","Free core + paid extras","Points can pressure SEN children; we never deduct"],
+  ["Google Classroom","Assignments + guardian email summaries","Free with school Workspace","Weak parent view; not SEN-specific"],
+  ["Khan Academy (teacher)","Mastery practice + class reports","Free","Content is Khan's, not HK Cantonese SEN apps"],
+  ["eClass (HK)","School admin, notices, parent app","School contracts","Admin-heavy; not a learning-progress companion"]
+ ]:lang==="zh-Hans"?[
+  ["学伴桥（本产品）","六个 SEN App 一个后台；不排名；只用化名；本机优先；永不卖广告","免费试点；机构订阅（支援＋培训）","暂无云同步——诚实限制"],
+  ["Seesaw","作品集＋家庭分享，幼儿强","免费版＋学校计划","云端账号；非围绕这六个 App／香港 SEN"],
+  ["ClassDojo","家长讯息＋行为分数","核心免费＋付费附加","分数可能给 SEN 儿童压力；我们永不扣分"],
+  ["Google Classroom","功课＋家长电邮摘要","学校 Workspace 免费","家长视图弱；非 SEN 专用"],
+  ["Khan Academy（老师）","掌握练习＋全班报告","免费","内容是 Khan 的，非香港广东话 SEN App"],
+  ["eClass（香港）","校务、通告、家长 App","学校合约","行政重；非学习进度伙伴"]
+ ]:[
+  ["學伴橋（本產品）","六個 SEN App 一個後台；唔排名；只用化名；本機優先；永不賣廣告","免費試點；機構訂閱（支援＋培訓）","暫無雲同步——誠實限制"],
+  ["Seesaw","作品集＋家庭分享，幼兒強","免費版＋學校計劃","雲端帳號；非圍繞呢六個 App／香港 SEN"],
+  ["ClassDojo","家長訊息＋行為分數","核心免費＋付費附加","分數可能畀 SEN 兒童壓力；我哋永不扣分"],
+  ["Google Classroom","功課＋家長電郵摘要","學校 Workspace 免費","家長視圖弱；非 SEN 專用"],
+  ["Khan Academy（老師）","掌握練習＋全班報告","免費","內容係 Khan 嘅，非香港廣東話 SEN App"],
+  ["eClass（香港）","校務、通告、家長 App","學校合約","行政重；非學習進度伙伴"]
+ ];
+ $("#compareBox").innerHTML=`<div style="overflow-x:auto"><table><thead><tr><th>${lang==="en"?"Product":"產品"}</th><th>${lang==="en"?"Strength":"強項"}</th><th>${lang==="en"?"Pricing / monetisation":"價格／變現"}</th><th>${lang==="en"?"Gap vs us":"同我哋嘅差距"}</th></tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+}
+function renderAdvanced(){
+ $("#newSupport").innerHTML=SUPPORT.map(x=>`<label><input type="checkbox" class="newSup" value="${x.id}"> ${esc(x.t[lang])}</label>`).join("");
+ renderAgents();renderCompare();
+}
+function renderAll(){renderStats();renderAssignForm();renderProgress();renderReport();if(mode==="advanced")renderAdvanced()}
+function download(name,text,type="text/plain"){
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+/* events */
+$$("nav.tabs button").forEach(b=>b.onclick=()=>showView(b.dataset.view));
+document.addEventListener("click",e=>{const g=e.target.closest("[data-goto]");if(g)showView(g.dataset.goto)});
+$("#langSel").onchange=e=>{lang=e.target.value;localStorage.setItem("lb_lang",lang);delete $("#assignTitle").dataset.touched;applyLang()};
+$("#modeBtn").onclick=()=>{mode=mode==="simple"?"advanced":"simple";localStorage.setItem("lb_mode",mode);updateModeBtn();renderAll();if(mode==="advanced")showView("advanced")};
+$("#a11yBtn").onclick=()=>{const p=$("#a11yPanel");p.hidden=!p.hidden};
+$("#fontSel").onchange=e=>{document.body.classList.remove("large","xlarge");if(e.target.value)document.body.classList.add(e.target.value);localStorage.setItem("lb_font",e.target.value)};
+$("#contrastChk").onchange=e=>{document.body.classList.toggle("contrast",e.target.checked);localStorage.setItem("lb_contrast",e.target.checked?"1":"")};
+$("#motionChk").onchange=e=>{document.body.classList.toggle("reduce-motion",e.target.checked);localStorage.setItem("lb_motion",e.target.checked?"1":"")};
+$("#calmChk").onchange=e=>{document.documentElement.style.setProperty("--bg",e.target.checked?"#eef3f1":"#f4f8f7");localStorage.setItem("lb_calm",e.target.checked?"1":"")};
+$("#presetSel").onchange=e=>{const a=appById(selectedApp);$("#assignTitle").value=a.presets[+e.target.value][lang];delete $("#assignTitle").dataset.touched};
+$("#assignTitle").oninput=e=>e.target.dataset.touched="1";
+$$("input[name=grp]").forEach(r=>r.onchange=()=>{$("#pickList").hidden=document.querySelector("input[name=grp]:checked").value!=="pick"});
+$("#createAssign").onclick=()=>{
+ const grp=document.querySelector("input[name=grp]:checked").value;
+ let targets=state.students.map(s=>s.id);
+ if(grp==="support")targets=state.students.filter(s=>s.support.includes("read")||s.support.includes("big")).map(s=>s.id);
+ if(grp==="pick")targets=$$(".pickStu:checked").map(x=>x.value);
+ if(!targets.length){$("#assignMsg").textContent=t("pickOne");return}
+ const a=appById(selectedApp);const preset=a.presets[+($("#presetSel").value||0)];
+ const titleText=$("#assignTitle").value.trim()||preset[lang];
+ const title={...preset};title[lang]=titleText;
+ state.assignments.unshift({id:"a"+Date.now(),app:selectedApp,title,due:$("#dueDate").value||addDays(todayStr(),2),minutes:Math.max(3,Math.min(30,+$("#minutes").value||8)),accom:$$(".accom:checked").map(x=>x.value),note:$("#assignNote").value.trim(),targets,done:{}});
+ save();$("#assignMsg").textContent="✅ "+t("assignDone");renderAll();
+};
+$("#recordBtn").onclick=()=>{
+ const s=stuById($("#recStudent").value);if(!s)return;const p=s.progress[$("#recApp").value];
+ p.minutes+=Math.max(1,+$("#recMinutes").value||8);const st=Math.max(0,+$("#recStars").value||0);
+ p.stars+=st;p.weekStars+=st;p.mastery=Math.min(100,p.mastery+2);p.last=todayStr();p.review=addDays(todayStr(),1);
+ save();$("#recordMsg").textContent="★ "+t("recorded");renderAll();
+};
+$("#reportStudent").onchange=renderReport;$("#teacherNote").oninput=renderReport;$("#genReport").onclick=renderReport;
+$("#copyReport").onclick=async()=>{try{await navigator.clipboard.writeText($("#reportBox").textContent);$("#reportMsg").textContent=t("copied")}catch(e){$("#reportMsg").textContent=$("#reportBox").textContent.slice(0,40)+"…"}};
+$("#dlReport").onclick=()=>{const s=stuById($("#reportStudent").value);download(`weekly-report-${s?s.nick:"child"}-${todayStr()}.txt`,$("#reportBox").textContent)};
+$("#printReport").onclick=()=>window.print();
+$("#readReport").onclick=()=>{
+ try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance($("#reportBox").textContent);u.lang=lang==="en"?"en-US":lang==="zh-Hans"?"zh-CN":"yue-Hant-HK";u.rate=.92;speechSynthesis.speak(u)}catch(e){}
+};
+$("#localAiBtn").onclick=()=>{$("#localAiOut").innerHTML=localAnalysis()};
+$("#refreshPreview").onclick=()=>{$("#aiPreview").value=JSON.stringify(aggregate(),null,2);$("#aiConfirm").checked=false};
+$("#clearKeys").onclick=()=>{[0,1,2,3,4].forEach(i=>{sessionStorage.removeItem("lb_key_"+i);localStorage.removeItem("lb_key_"+i)});$$(".agKey").forEach(x=>x.value="");$("#aiOut").innerHTML=`<p>${t("keysCleared")}</p>`};
+$("#sendAi").onclick=async()=>{
+ if(!$("#aiConfirm").checked){$("#aiOut").innerHTML=`<p role="alert">${t("aiNeedConfirm")}</p>`;return}
+ saveAgentMeta();
+ const i=+(document.querySelector("input[name=activeAgent]:checked")?.value||0);
+ const url=$(`.agUrl[data-i="${i}"]`).value.trim().replace(/\/$/,"");
+ const model=$(`.agModel[data-i="${i}"]`).value.trim();
+ const key=$(`.agKey[data-i="${i}"]`).value.trim();
+ $("#aiOut").innerHTML=`<p>${t("aiSending")}</p>`;
+ try{
+  const res=await fetch(url+"/chat/completions",{method:"POST",headers:{"Content-Type":"application/json",...(key?{Authorization:"Bearer "+key}:{})},body:JSON.stringify({model,messages:[{role:"system",content:"You advise SEN teachers. Never rank children, never suggest deducting points. Reply in "+(lang==="en"?"English":lang==="zh-Hans"?"Simplified Chinese":"Traditional Chinese (Hong Kong)")+". Give: class observation, next week balanced plan, one parent tip."},{role:"user",content:"Anonymous class aggregate only:\n"+$("#aiPreview").value}]})});
+  if(!res.ok)throw new Error(res.status);
+  const j=await res.json();const txt=j.choices?.[0]?.message?.content||JSON.stringify(j).slice(0,2000);
+  $("#aiOut").innerHTML=`<div class="notice ok" style="white-space:pre-wrap">${esc(txt)}</div>`;
+ }catch(e){$("#aiOut").innerHTML=`<div class="notice" role="alert">${t("aiFail")}</div>`+localAnalysis()}
+};
+$("#addStudent").onclick=()=>{
+ const nick=$("#newNick").value.trim();if(!nick){$("#addMsg").textContent=t("needNick");return}
+ const progress={};APPS.forEach(a=>progress[a.id]={mastery:20,stars:0,minutes:0,weekStars:0,last:todayStr(),review:addDays(todayStr(),1)});
+ state.students.push({id:"s"+Date.now(),nick,level:$("#newLevel").value,support:$$(".newSup:checked").map(x=>x.value),goal:{"zh-Hant":"自己完成一次 8 分鐘練習","zh-Hans":"自己完成一次 8 分钟练习",en:"Finish one 8-minute practice independently"},progress});
+ $("#newNick").value="";save();$("#addMsg").textContent="✅ "+t("added");renderAll();
+};
+$("#exportJson").onclick=()=>download("learnbridge-backup-"+todayStr()+".json",JSON.stringify({app:"learnbridge-hub",version:1,exportedAt:new Date().toISOString(),state},null,2),"application/json");
+$("#exportCsv").onclick=()=>{
+ const rows=[["pseudonym","level","app","mastery","stars","minutes","last","review"]];
+ state.students.forEach(s=>APPS.forEach(a=>{const p=s.progress[a.id];rows.push([s.nick,s.level,a.id,p.mastery,p.stars,p.minutes,p.last,p.review])}));
+ download("learnbridge-progress-"+todayStr()+".csv","\ufeff"+rows.map(r=>r.map(x=>`"${String(x).replace(/"/g,'""')}"`).join(",")).join("\n"),"text/csv");
+};
+$("#importFile").onchange=e=>{
+ const f=e.target.files[0];if(!f)return;
+ f.text().then(txt=>{
+  try{const j=JSON.parse(txt);const st=j.state||j;
+   if(!st||!Array.isArray(st.students)||!Array.isArray(st.assignments))throw 0;
+   if(!confirm(t("confirmImport")))return;
+   state=st;save();renderAll();$("#dataMsg").textContent="✅ "+t("imported");
+  }catch(err){$("#dataMsg").textContent=t("badFile")}
+ });
+};
+$("#importCsv").onclick=()=>{
+ let n=0;$("#csvIn").value.split(/\n/).forEach(line=>{
+  const [nick,level]=line.split(",").map(x=>(x||"").trim());if(!nick)return;
+  const progress={};APPS.forEach(a=>progress[a.id]={mastery:20,stars:0,minutes:0,weekStars:0,last:todayStr(),review:addDays(todayStr(),1)});
+  state.students.push({id:"s"+Date.now()+n,nick:nick.slice(0,20),level:["K1","K2","K3","P1","P2","P3"].includes(level)?level:"P1",support:[],goal:{"zh-Hant":"自己完成一次 8 分鐘練習","zh-Hans":"自己完成一次 8 分钟练习",en:"Finish one 8-minute practice independently"},progress});n++;
+ });
+ $("#csvIn").value="";save();$("#dataMsg").textContent="✅ "+t("added")+" × "+n;renderAll();
+};
+$("#resetDemo").onclick=()=>{if(confirm(t("confirmReset"))){state=seed();save();renderAll()}};
+$("#wipeAll").onclick=()=>{if(confirm(t("confirmWipe"))){localStorage.removeItem("lb_state_v1");state={version:1,className:"",students:[],assignments:[]};save();renderAll();$("#dataMsg").textContent=t("wiped")}};
+/* restore a11y */
+(function(){
+ const f=localStorage.getItem("lb_font");if(f){$("#fontSel").value=f;document.body.classList.add(f)}
+ if(localStorage.getItem("lb_contrast")){$("#contrastChk").checked=true;document.body.classList.add("contrast")}
+ if(localStorage.getItem("lb_motion")||matchMedia("(prefers-reduced-motion: reduce)").matches){$("#motionChk").checked=true;document.body.classList.add("reduce-motion")}
+ if(localStorage.getItem("lb_calm")){$("#calmChk").checked=true;document.documentElement.style.setProperty("--bg","#eef3f1")}
+})();
+applyLang();
+if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
