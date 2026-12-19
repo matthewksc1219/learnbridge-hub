@@ -48,6 +48,9 @@ for preset in ["ollama", "lmstudio", "jan", "gpt4all", "llamacpp", "groq", "open
 check("local analysis", "localAnalysis" in html)
 check("no ranking copy", "唔排名" in html)
 check("stars only up", "只升不跌" in html or "只加唔減" in html)
+check("multi-class", all(x in html for x in ["classSel","addClassBtn","archiveClassBtn","migrateRoot","activeClassId"]))
+check("progress import format", all(x in html for x in ["learnbridge-progress","parseProgressPayload","previewProgressImport","applyProgressImport","progressExportPayload"]))
+check("import never decreases", "Math.max(p.stars,r.stars)" in html and "Math.max(p.mastery,r.mastery)" in html)
 check("weekly report", "reportText" in html and "HOME_TIPS" in html)
 check("assign flow", "createAssign" in html and "renderAssignments" in html)
 check("dual mode", 'body.simple .adv-only' in html)
@@ -58,10 +61,15 @@ check("offline honest", "首次開啟需要網絡" in html)
 
 # 檔案齊全
 for f in ["manifest.webmanifest", "sw.js", "icon.svg", "icon-192.png", "icon-512.png",
-          "README.md", "docs/product-comparison.md", "docs/platform-and-privacy.md", "docs/user-guide.md"]:
+          "README.md", "docs/product-comparison.md", "docs/platform-and-privacy.md", "docs/user-guide.md",
+          "docs/progress-format.md", "docs/learnbridge-progress.schema.json", "samples/learnbridge-progress-sample.json"]:
     check(f"file:{f}", (ROOT / f).exists())
 
 man = json.loads((ROOT / "manifest.webmanifest").read_text(encoding="utf-8"))
+sample = json.loads((ROOT / "samples/learnbridge-progress-sample.json").read_text(encoding="utf-8"))
+check("sample covers six apps", {r["app"] for r in sample["records"]} == {"cangjie","history","mall","bible","clock","numbers"})
+schema = json.loads((ROOT / "docs/learnbridge-progress.schema.json").read_text(encoding="utf-8"))
+check("schema title", "LearnBridge" in schema["title"])
 check("manifest name", "LearnBridge" in man["name"])
 check("manifest standalone", man["display"] == "standalone")
 

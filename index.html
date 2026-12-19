@@ -105,6 +105,11 @@ footer{padding:30px 0 50px;color:var(--muted)}
 
 <main id="main" class="wrap">
 <div class="notice" id="offlineNote"></div>
+<div class="card" style="padding:18px 22px"><div class="row">
+ <label for="classSel" style="margin:0" data-i18n="classLabel">班級</label>
+ <select id="classSel" style="width:auto;min-width:min(320px,80vw)" aria-label="class"></select>
+ <span class="muted small" id="classMeta"></span>
+</div></div>
 
 <section class="view active" id="view-today" aria-labelledby="todayH">
  <div class="card"><h2 id="todayH" data-i18n="todayH">今日，一眼睇晒</h2>
@@ -153,6 +158,21 @@ footer{padding:30px 0 50px;color:var(--muted)}
   <div id="appBars"></div>
  </div>
  <div class="card"><h2 data-i18n="studentsH">每位小朋友（化名）</h2><div id="studentTable"></div></div>
+ <div class="card"><h2 data-i18n="progressImportH">匯入學習 App 進度</h2>
+  <p class="muted" data-i18n="progressImportP"></p>
+  <p class="row">
+   <label class="btn secondary" style="display:inline-flex;align-items:center;margin:0"><span data-i18n="importProgressFile">揀進度檔（JSON）</span><input type="file" id="progressFile" accept=".json,application/json" hidden></label>
+   <button class="btn secondary" id="downloadSample" data-i18n="downloadSample">下載範例格式</button>
+   <button class="btn secondary" id="exportProgress" data-i18n="exportProgress">匯出全班進度（共用格式）</button>
+  </p>
+  <label for="progressPaste" data-i18n="pasteProgress">或者貼上進度 JSON</label>
+  <textarea id="progressPaste" placeholder='{"format":"learnbridge-progress","schemaVersion":"1.0","app":"numbers","child":{"pseudonym":"星星01"},"progress":{"mastery":60,"stars":15,"minutes":40}}'></textarea>
+  <div class="checks"><label><input type="checkbox" id="createUnmatched"> <span data-i18n="createUnmatched">未對照到嘅化名，自動加入班級</span></label></div>
+  <p class="row"><button class="btn" id="previewImport" data-i18n="previewImport">預覽匯入</button>
+  <button class="btn" id="applyImport" data-i18n="applyImport" disabled>確認匯入</button>
+  <span id="importMsg" role="status" aria-live="polite"></span></p>
+  <div id="importPreviewBox"></div>
+ </div>
  <div class="card adv-only"><h2 data-i18n="recordH">記錄一次練習（進階）</h2>
   <div class="grid2">
    <div><label for="recStudent" data-i18n="student">小朋友</label><select id="recStudent"></select></div>
@@ -199,6 +219,19 @@ footer{padding:30px 0 50px;color:var(--muted)}
   <div id="aiOut" aria-live="polite"></div>
  </div>
 
+ <div class="card"><h2 data-i18n="classLabel">班級</h2>
+  <div class="grid2">
+   <div><label for="newClassName" data-i18n="className">班級名稱</label><input type="text" id="newClassName" maxlength="40" placeholder="例如：P2 陽光班"></div>
+   <div><label for="newClassTerm" data-i18n="term">學期</label><input type="text" id="newClassTerm" maxlength="20" placeholder="2026-27 上學期"></div>
+  </div>
+  <p class="muted small" data-i18n="newClassStudents"></p>
+  <p class="row"><button class="btn" id="addClassBtn" data-i18n="addClass">新增班級</button>
+  <button class="btn secondary" id="renameClassBtn" data-i18n="renameClass">改名</button>
+  <button class="btn secondary" id="archiveClassBtn" data-i18n="archiveClass">封存呢班</button>
+  <button class="btn warn" id="deleteClassBtn" data-i18n="deleteClass">刪除呢班</button>
+  <span id="classMsg" role="status" aria-live="polite"></span></p>
+  <div id="classList"></div>
+ </div>
  <div class="card"><h2 data-i18n="manageH">班級管理</h2>
   <div class="notice" data-i18n="pseudoWarn">私隱：請只用化名／編號，唔好輸入兒童全名、身份證、相片或聯絡資料。所有資料只存呢部裝置瀏覽器。</div>
   <div class="grid2">
@@ -227,15 +260,15 @@ footer{padding:30px 0 50px;color:var(--muted)}
 </section>
 </main>
 <footer><div class="wrap">
- <p data-i18n="footer1">學伴橋 LearnBridge Hub v1.0.0（工作名，公開品牌前查商標／域名／社交帳號）· 首次開啟需要網絡，之後可離線使用核心功能。</p>
+ <p data-i18n="footer1">學伴橋 LearnBridge Hub v1.1.0（工作名，公開品牌前查商標／域名／社交帳號）· 首次開啟需要網絡，之後可離線使用核心功能。</p>
  <p data-i18n="footer2">兒童永不賣廣告 · 零追蹤 · 資料只存裝置 · AI 分析只喺家長／老師進階區</p>
 </div></footer>
 <script>
 "use strict";
 const T={
-"zh-Hant":{skip:"跳到主要內容",title:"學伴橋 LearnBridge Hub",subtitle:"SEN／兒童學習機構後台 — 老師派功課、全班進度、家長週報",privacyPill:"本機優先 · 零收集 · 永不賣廣告",demoPill:"示範資料（化名）",lang:"語言",a11y:"無障礙",fontSize:"字體大小",contrast:"高對比",motion:"減少動畫",calm:"低刺激（柔和）",a11yNote:"支援鍵盤操作、螢幕閱讀器標籤與廣東話朗讀（視裝置語音而定）。",tabToday:"今日總覽",tabAssign:"派功課",tabProgress:"全班進度",tabReport:"家長週報",tabAdvanced:"進階管理",todayH:"今日，一眼睇晒",todayP:"唔排名、唔扣星、唔製造壓力。只睇邊個值得多陪伴、邊份功課要跟進。",dueH:"快到期／待跟進功課",goAssign:"派一份新功課",careH:"值得多陪伴嘅小朋友",careP:"按「重溫到期＋最近未練習」溫和提示，唔係成績排名。",appsH:"六個學習 App",appsP:"撳一個 App，就可以直接派相關功課。進度由老師／家長匯入或手動記錄，唔會自動收集兒童資料。",assignH:"派功課（三步）",step1:"第 1 步：揀 App 同活動",preset:"活動範本",assignTitle:"功課名稱（可改）",step2:"第 2 步：畀邊個做",grpAll:"全班",grpSupport:"需要朗讀／大字支援",grpPick:"自選小朋友",step3:"第 3 步：時間同支援",dueDate:"完成日期",minutes:"建議分鐘（短而好）",accom:"支援安排",note:"畀家長嘅一句話（可選）",createAssign:"派出去",assignListH:"已派功課",assignListP:"撳小朋友名牌可以標記完成／未完成；完成只加星，永不扣分。",childPreviewH:"小朋友見到嘅樣子（預覽）",progressH:"全班進度",progressP:"睇全班邊個範疇最有信心、邊度要慢慢嚟；唔顯示排名。",studentsH:"每位小朋友（化名）",recordH:"記錄一次練習（進階）",student:"小朋友",recMinutes:"練習分鐘",recStars:"新增星星（只加唔減）",recordBtn:"記錄並安排 1／3／7 日重溫",reportH:"家長週報",reportP:"先講做得好嘅地方，再畀一個 5 分鐘親子小活動。唔比較其他小朋友。",teacherNote:"老師一句話（可選）",genReport:"生成週報",readAloud:"朗讀",copy:"複製文字",download:"下載",print:"列印",aiH:"AI 分析（家長／老師區）",aiP:"無 Key 都用到：本機規則分析零上傳。可選自帶最多 5 個 Agent，免費同本地優先；Key 只存呢部裝置，匯出自動剔除。",localAi:"用本機分析（推薦）",agentH:"自帶 AI Agent（最多 5 個）",aiPreview:"送出前預覽（匿名彙總，唔含姓名／化名）",aiConfirm:"我已睇過預覽，同意送去我揀嘅 Agent",refreshPreview:"更新預覽",sendAi:"送去所選 Agent 分析",clearKeys:"清除所有 Key",manageH:"班級管理",pseudoWarn:"私隱：請只用化名／編號，唔好輸入兒童全名、身份證、相片或聯絡資料。所有資料只存呢部裝置瀏覽器。",newNick:"新增小朋友化名",level:"程度",addStudent:"加入班級",dataH:"備份／匯入／匯出",exportJson:"匯出備份 JSON（剔除 Key）",exportCsv:"匯出進度 CSV",importJson:"匯入備份",csvIn:"批量加入（每行：化名,程度）",importCsv:"批量加入",dangerH:"重設",resetDemo:"還原示範資料",wipeAll:"刪除本機所有資料",compareH:"產品比較（摘要）",compareNote:"完整比較、定位同平台建議見倉庫 docs/。價格與功能以各產品官方最新公佈為準。",footer1:"學伴橋 LearnBridge Hub v1.0.0（工作名，公開品牌前查商標／域名／社交帳號）· 首次開啟需要網絡，之後可離線使用核心功能。",footer2:"兒童永不賣廣告 · 零追蹤 · 資料只存裝置 · AI 分析只喺家長／老師進階區",simpleMode:"一般模式",advMode:"進階模式",toAdv:"切去進階模式",toSimple:"切去一般模式",offline:"首次開啟需要網絡載入；之後核心功能可離線使用。所有班級資料只存呢部裝置，唔上傳、唔追蹤、冇廣告。",students:"位小朋友",openAssign:"份功課未完成晒",reviewDue:"個重溫到期",weekStars:"今週新增星星",none:"暫時冇，慢慢嚟就好。",due:"完成日期",doneCount:"已完成",assignDone:"已派出去，老師辛苦晒！",pickOne:"請至少揀一位小朋友。",todayOne:"今日只做一件事",mins:"分鐘",rest:"攰就休息，聽日再嚟都得。",confidence:"全班信心",stars:"星星",mastery:"掌握",last:"最近練習",support:"支援",goal:"小目標",recorded:"已記錄，星星只升不跌。",copied:"已複製。",added:"已加入。",needNick:"請輸入化名。",confirmWipe:"確定刪除本機所有班級資料？呢個動作唔可以復原。",confirmReset:"還原示範資料會取代現有本機資料，確定？",confirmImport:"匯入會取代現有本機資料，確定？",badFile:"檔案格式唔啱，冇匯入任何資料。",imported:"匯入完成。",wiped:"已刪除本機資料。",aiNeedConfirm:"請先睇預覽並勾選同意。",aiSending:"分析中…",aiFail:"連唔到所選 Agent（可能未開本地服務、Key 未填或瀏覽器跨域限制）。本機分析仍然可用，冇資料被送出成功。",keysCleared:"所有 Key 已清除。",reportTitle:"家長週報",hello:"你好！今個星期",didWell:"做得好嘅地方",nextStep:"下一步小步",homeFun:"屋企 5 分鐘小活動",reviewPlan:"重溫小計劃",teacherWord:"老師一句話",closing:"唔使同其他小朋友比較。短短哋、開心做，就係最好嘅進步。",strongApp:"最有信心",gentleApp:"慢慢嚟嘅範疇",weekPractice:"今週練習",totalStars:"累積星星",homeTipDefault:"揀一個生活小任務一齊做，做完畀一個具體讚賞。",localAiTitle:"本機分析（零上傳）",nextWeek:"下星期建議",balance:"平衡安排",supportTip:"支援提示"},
-"zh-Hans":{skip:"跳到主要内容",title:"学伴桥 LearnBridge Hub",subtitle:"SEN／儿童学习机构后台 — 老师派功课、全班进度、家长周报",privacyPill:"本机优先 · 零收集 · 永不卖广告",demoPill:"示范资料（化名）",lang:"语言",a11y:"无障碍",fontSize:"字体大小",contrast:"高对比",motion:"减少动画",calm:"低刺激（柔和）",a11yNote:"支持键盘操作、屏幕阅读器标签与朗读（视装置语音而定）。",tabToday:"今日总览",tabAssign:"派功课",tabProgress:"全班进度",tabReport:"家长周报",tabAdvanced:"进阶管理",todayH:"今日，一眼看清",todayP:"不排名、不扣星、不制造压力。只看谁值得多陪伴、哪份功课要跟进。",dueH:"快到期／待跟进功课",goAssign:"派一份新功课",careH:"值得多陪伴的小朋友",careP:"按“重温到期＋最近未练习”温和提示，不是成绩排名。",appsH:"六个学习 App",appsP:"点一个 App，就可以直接派相关功课。进度由老师／家长导入或手动记录，不会自动收集儿童资料。",assignH:"派功课（三步）",step1:"第 1 步：选 App 和活动",preset:"活动范本",assignTitle:"功课名称（可改）",step2:"第 2 步：给谁做",grpAll:"全班",grpSupport:"需要朗读／大字支持",grpPick:"自选小朋友",step3:"第 3 步：时间和支持",dueDate:"完成日期",minutes:"建议分钟（短而好）",accom:"支持安排",note:"给家长的一句话（可选）",createAssign:"派出去",assignListH:"已派功课",assignListP:"点小朋友名牌可以标记完成／未完成；完成只加星，永不扣分。",childPreviewH:"小朋友看到的样子（预览）",progressH:"全班进度",progressP:"看全班哪个范畴最有信心、哪里要慢慢来；不显示排名。",studentsH:"每位小朋友（化名）",recordH:"记录一次练习（进阶）",student:"小朋友",recMinutes:"练习分钟",recStars:"新增星星（只加不减）",recordBtn:"记录并安排 1／3／7 日重温",reportH:"家长周报",reportP:"先讲做得好的地方，再给一个 5 分钟亲子小活动。不比较其他小朋友。",teacherNote:"老师一句话（可选）",genReport:"生成周报",readAloud:"朗读",copy:"复制文字",download:"下载",print:"打印",aiH:"AI 分析（家长／老师区）",aiP:"无 Key 也能用：本机规则分析零上传。可选自带最多 5 个 Agent，免费和本地优先；Key 只存这部装置，导出自动剔除。",localAi:"用本机分析（推荐）",agentH:"自带 AI Agent（最多 5 个）",aiPreview:"送出前预览（匿名汇总，不含姓名／化名）",aiConfirm:"我已看过预览，同意送去我选的 Agent",refreshPreview:"更新预览",sendAi:"送去所选 Agent 分析",clearKeys:"清除所有 Key",manageH:"班级管理",pseudoWarn:"私隐：请只用化名／编号，不要输入儿童全名、身份证、相片或联络资料。所有资料只存这部装置浏览器。",newNick:"新增小朋友化名",level:"程度",addStudent:"加入班级",dataH:"备份／导入／导出",exportJson:"导出备份 JSON（剔除 Key）",exportCsv:"导出进度 CSV",importJson:"导入备份",csvIn:"批量加入（每行：化名,程度）",importCsv:"批量加入",dangerH:"重设",resetDemo:"还原示范资料",wipeAll:"删除本机所有资料",compareH:"产品比较（摘要）",compareNote:"完整比较、定位和平台建议见仓库 docs/。价格与功能以各产品官方最新公布为准。",footer1:"学伴桥 LearnBridge Hub v1.0.0（工作名，公开品牌前查商标／域名／社交账号）· 首次开启需要网络，之后可离线使用核心功能。",footer2:"儿童永不卖广告 · 零追踪 · 资料只存装置 · AI 分析只在家长／老师进阶区",simpleMode:"一般模式",advMode:"进阶模式",toAdv:"切去进阶模式",toSimple:"切去一般模式",offline:"首次开启需要网络载入；之后核心功能可离线使用。所有班级资料只存这部装置，不上传、不追踪、没有广告。",students:"位小朋友",openAssign:"份功课未完成",reviewDue:"个重温到期",weekStars:"今周新增星星",none:"暂时没有，慢慢来就好。",due:"完成日期",doneCount:"已完成",assignDone:"已派出去，老师辛苦了！",pickOne:"请至少选一位小朋友。",todayOne:"今日只做一件事",mins:"分钟",rest:"累了就休息，明天再来也可以。",confidence:"全班信心",stars:"星星",mastery:"掌握",last:"最近练习",support:"支持",goal:"小目标",recorded:"已记录，星星只升不跌。",copied:"已复制。",added:"已加入。",needNick:"请输入化名。",confirmWipe:"确定删除本机所有班级资料？这个动作不可以复原。",confirmReset:"还原示范资料会取代现有本机资料，确定？",confirmImport:"导入会取代现有本机资料，确定？",badFile:"档案格式不对，没有导入任何资料。",imported:"导入完成。",wiped:"已删除本机资料。",aiNeedConfirm:"请先看预览并勾选同意。",aiSending:"分析中…",aiFail:"连不到所选 Agent（可能未开本地服务、Key 未填或浏览器跨域限制）。本机分析仍然可用，没有资料被成功送出。",keysCleared:"所有 Key 已清除。",reportTitle:"家长周报",hello:"你好！这个星期",didWell:"做得好的地方",nextStep:"下一步小步",homeFun:"家里 5 分钟小活动",reviewPlan:"重温小计划",teacherWord:"老师一句话",closing:"不用和其他小朋友比较。短短的、开心做，就是最好的进步。",strongApp:"最有信心",gentleApp:"慢慢来的范畴",weekPractice:"今周练习",totalStars:"累积星星",homeTipDefault:"选一个生活小任务一起做，做完给一个具体赞赏。",localAiTitle:"本机分析（零上传）",nextWeek:"下星期建议",balance:"平衡安排",supportTip:"支持提示"},
-"en":{skip:"Skip to main content",title:"LearnBridge Hub 學伴橋",subtitle:"SEN / children's learning centre dashboard — assignments, class progress, parent weekly reports",privacyPill:"Local-first · Zero collection · Never any ads",demoPill:"Demo data (pseudonyms)",lang:"Language",a11y:"Accessibility",fontSize:"Font size",contrast:"High contrast",motion:"Reduce motion",calm:"Low stimulation",a11yNote:"Keyboard friendly, screen-reader labels, and read-aloud (depends on device voices).",tabToday:"Today",tabAssign:"Assign",tabProgress:"Class progress",tabReport:"Parent report",tabAdvanced:"Advanced",todayH:"Today at a glance",todayP:"No ranking, no star deductions, no pressure. Just who could use extra company and what needs follow-up.",dueH:"Due soon / follow-up",goAssign:"Assign new homework",careH:"Children who could use extra company",careP:"Gentle hints from reviews due and recent practice — never a ranking.",appsH:"Six learning apps",appsP:"Tap an app to assign related homework. Progress is imported or recorded by adults; nothing is collected automatically.",assignH:"Assign homework (3 steps)",step1:"Step 1: Choose app and activity",preset:"Activity template",assignTitle:"Homework title (editable)",step2:"Step 2: Who is it for",grpAll:"Whole class",grpSupport:"Needs read-aloud / large text",grpPick:"Choose children",step3:"Step 3: Time and support",dueDate:"Due date",minutes:"Suggested minutes (short is good)",accom:"Support arrangements",note:"One line for parents (optional)",createAssign:"Assign it",assignListH:"Assigned homework",assignListP:"Tap a child's tag to mark done / not yet. Done only adds stars, never deducts.",childPreviewH:"What the child sees (preview)",progressH:"Class progress",progressP:"See where the class feels confident and where to go slowly. No ranking shown.",studentsH:"Each child (pseudonym)",recordH:"Record a practice session (advanced)",student:"Child",recMinutes:"Practice minutes",recStars:"New stars (only ever added)",recordBtn:"Record + schedule 1/3/7-day reviews",reportH:"Parent weekly report",reportP:"Start with what went well, then one 5-minute family activity. No comparison with other children.",teacherNote:"One line from the teacher (optional)",genReport:"Generate report",readAloud:"Read aloud",copy:"Copy text",download:"Download",print:"Print",aiH:"AI analysis (parent / teacher area)",aiP:"Works with no key: on-device rule analysis, zero upload. Optionally bring up to 5 agents, free and local first; keys stay on this device and are excluded from exports.",localAi:"Use on-device analysis (recommended)",agentH:"Bring your own AI agents (up to 5)",aiPreview:"Preview before sending (anonymous aggregate, no names)",aiConfirm:"I have read the preview and agree to send it to my chosen agent",refreshPreview:"Refresh preview",sendAi:"Send to selected agent",clearKeys:"Clear all keys",manageH:"Class management",pseudoWarn:"Privacy: use pseudonyms / codes only. Never enter a child's full name, ID, photo or contact details. Everything stays in this device's browser.",newNick:"New child pseudonym",level:"Level",addStudent:"Add to class",dataH:"Backup / import / export",exportJson:"Export backup JSON (keys excluded)",exportCsv:"Export progress CSV",importJson:"Import backup",csvIn:"Bulk add (one per line: pseudonym,level)",importCsv:"Bulk add",dangerH:"Reset",resetDemo:"Restore demo data",wipeAll:"Delete all local data",compareH:"Product comparison (summary)",compareNote:"Full comparison, positioning and platform advice are in the repo docs/. Prices and features follow each product's official announcements.",footer1:"LearnBridge Hub v1.0.0 (working name; check trademark/domain/social before public branding) · First open needs network; core features then work offline.",footer2:"Never ads for children · Zero tracking · Data stays on device · AI analysis only in the parent/teacher advanced area",simpleMode:"Simple mode",advMode:"Advanced mode",toAdv:"Switch to advanced",toSimple:"Switch to simple",offline:"First open needs network to load; core features then work offline. All class data stays on this device — no upload, no tracking, no ads.",students:"children",openAssign:"assignments not finished",reviewDue:"reviews due",weekStars:"new stars this week",none:"Nothing for now — slowly is fine.",due:"Due",doneCount:"done",assignDone:"Assigned. Thank you, teacher!",pickOne:"Please choose at least one child.",todayOne:"Just one thing today",mins:"minutes",rest:"Rest when tired; tomorrow is fine too.",confidence:"Class confidence",stars:"stars",mastery:"mastery",last:"last practice",support:"support",goal:"small goal",recorded:"Recorded. Stars only ever go up.",copied:"Copied.",added:"Added.",needNick:"Please enter a pseudonym.",confirmWipe:"Delete all local class data? This cannot be undone.",confirmReset:"Restoring demo data replaces current local data. Continue?",confirmImport:"Importing replaces current local data. Continue?",badFile:"That file format is not right; nothing was imported.",imported:"Import complete.",wiped:"Local data deleted.",aiNeedConfirm:"Please read the preview and tick consent first.",aiSending:"Analysing…",aiFail:"Could not reach the selected agent (local service off, missing key, or browser CORS limit). On-device analysis still works; nothing was successfully sent.",keysCleared:"All keys cleared.",reportTitle:"Parent weekly report",hello:"Hello! This week",didWell:"What went well",nextStep:"Next small step",homeFun:"5-minute family activity",reviewPlan:"Review plan",teacherWord:"From the teacher",closing:"No need to compare with other children. Short and happy is real progress.",strongApp:"Most confident",gentleApp:"Take-it-slowly area",weekPractice:"Practice this week",totalStars:"Total stars",homeTipDefault:"Pick one small everyday task to do together, then give one specific praise.",localAiTitle:"On-device analysis (zero upload)",nextWeek:"Next week suggestion",balance:"Balanced plan",supportTip:"Support tip"}
+"zh-Hant":{skip:"跳到主要內容",title:"學伴橋 LearnBridge Hub",subtitle:"SEN／兒童學習機構後台 — 老師派功課、全班進度、家長週報",privacyPill:"本機優先 · 零收集 · 永不賣廣告",demoPill:"示範資料（化名）",lang:"語言",a11y:"無障礙",fontSize:"字體大小",contrast:"高對比",motion:"減少動畫",calm:"低刺激（柔和）",a11yNote:"支援鍵盤操作、螢幕閱讀器標籤與廣東話朗讀（視裝置語音而定）。",tabToday:"今日總覽",tabAssign:"派功課",tabProgress:"全班進度",tabReport:"家長週報",tabAdvanced:"進階管理",todayH:"今日，一眼睇晒",todayP:"唔排名、唔扣星、唔製造壓力。只睇邊個值得多陪伴、邊份功課要跟進。",dueH:"快到期／待跟進功課",goAssign:"派一份新功課",careH:"值得多陪伴嘅小朋友",careP:"按「重溫到期＋最近未練習」溫和提示，唔係成績排名。",appsH:"六個學習 App",appsP:"撳一個 App，就可以直接派相關功課。進度由老師／家長匯入或手動記錄，唔會自動收集兒童資料。",assignH:"派功課（三步）",step1:"第 1 步：揀 App 同活動",preset:"活動範本",assignTitle:"功課名稱（可改）",step2:"第 2 步：畀邊個做",grpAll:"全班",grpSupport:"需要朗讀／大字支援",grpPick:"自選小朋友",step3:"第 3 步：時間同支援",dueDate:"完成日期",minutes:"建議分鐘（短而好）",accom:"支援安排",note:"畀家長嘅一句話（可選）",createAssign:"派出去",assignListH:"已派功課",assignListP:"撳小朋友名牌可以標記完成／未完成；完成只加星，永不扣分。",childPreviewH:"小朋友見到嘅樣子（預覽）",progressH:"全班進度",progressP:"睇全班邊個範疇最有信心、邊度要慢慢嚟；唔顯示排名。",studentsH:"每位小朋友（化名）",recordH:"記錄一次練習（進階）",student:"小朋友",recMinutes:"練習分鐘",recStars:"新增星星（只加唔減）",recordBtn:"記錄並安排 1／3／7 日重溫",reportH:"家長週報",reportP:"先講做得好嘅地方，再畀一個 5 分鐘親子小活動。唔比較其他小朋友。",teacherNote:"老師一句話（可選）",genReport:"生成週報",readAloud:"朗讀",copy:"複製文字",download:"下載",print:"列印",aiH:"AI 分析（家長／老師區）",aiP:"無 Key 都用到：本機規則分析零上傳。可選自帶最多 5 個 Agent，免費同本地優先；Key 只存呢部裝置，匯出自動剔除。",localAi:"用本機分析（推薦）",agentH:"自帶 AI Agent（最多 5 個）",aiPreview:"送出前預覽（匿名彙總，唔含姓名／化名）",aiConfirm:"我已睇過預覽，同意送去我揀嘅 Agent",refreshPreview:"更新預覽",sendAi:"送去所選 Agent 分析",clearKeys:"清除所有 Key",manageH:"班級管理",pseudoWarn:"私隱：請只用化名／編號，唔好輸入兒童全名、身份證、相片或聯絡資料。所有資料只存呢部裝置瀏覽器。",newNick:"新增小朋友化名",level:"程度",addStudent:"加入班級",dataH:"備份／匯入／匯出",exportJson:"匯出備份 JSON（剔除 Key）",exportCsv:"匯出進度 CSV",importJson:"匯入備份",csvIn:"批量加入（每行：化名,程度）",importCsv:"批量加入",dangerH:"重設",resetDemo:"還原示範資料",wipeAll:"刪除本機所有資料",compareH:"產品比較（摘要）",compareNote:"完整比較、定位同平台建議見倉庫 docs/。價格與功能以各產品官方最新公佈為準。",footer1:"學伴橋 LearnBridge Hub v1.1.0（工作名，公開品牌前查商標／域名／社交帳號）· 首次開啟需要網絡，之後可離線使用核心功能。",footer2:"兒童永不賣廣告 · 零追蹤 · 資料只存裝置 · AI 分析只喺家長／老師進階區",simpleMode:"一般模式",advMode:"進階模式",toAdv:"切去進階模式",toSimple:"切去一般模式",offline:"首次開啟需要網絡載入；之後核心功能可離線使用。所有班級資料只存呢部裝置，唔上傳、唔追蹤、冇廣告。",students:"位小朋友",openAssign:"份功課未完成晒",reviewDue:"個重溫到期",weekStars:"今週新增星星",none:"暫時冇，慢慢嚟就好。",due:"完成日期",doneCount:"已完成",assignDone:"已派出去，老師辛苦晒！",pickOne:"請至少揀一位小朋友。",todayOne:"今日只做一件事",mins:"分鐘",rest:"攰就休息，聽日再嚟都得。",confidence:"全班信心",stars:"星星",mastery:"掌握",last:"最近練習",support:"支援",goal:"小目標",recorded:"已記錄，星星只升不跌。",copied:"已複製。",added:"已加入。",needNick:"請輸入化名。",confirmWipe:"確定刪除本機所有班級資料？呢個動作唔可以復原。",confirmReset:"還原示範資料會取代現有本機資料，確定？",confirmImport:"匯入會取代現有本機資料，確定？",badFile:"檔案格式唔啱，冇匯入任何資料。",imported:"匯入完成。",wiped:"已刪除本機資料。",aiNeedConfirm:"請先睇預覽並勾選同意。",aiSending:"分析中…",aiFail:"連唔到所選 Agent（可能未開本地服務、Key 未填或瀏覽器跨域限制）。本機分析仍然可用，冇資料被送出成功。",keysCleared:"所有 Key 已清除。",reportTitle:"家長週報",hello:"你好！今個星期",didWell:"做得好嘅地方",nextStep:"下一步小步",homeFun:"屋企 5 分鐘小活動",reviewPlan:"重溫小計劃",teacherWord:"老師一句話",closing:"唔使同其他小朋友比較。短短哋、開心做，就係最好嘅進步。",strongApp:"最有信心",gentleApp:"慢慢嚟嘅範疇",weekPractice:"今週練習",totalStars:"累積星星",homeTipDefault:"揀一個生活小任務一齊做，做完畀一個具體讚賞。",localAiTitle:"本機分析（零上傳）",nextWeek:"下星期建議",balance:"平衡安排",supportTip:"支援提示",classLabel:"班級",switchClass:"切換班級",addClass:"新增班級",className:"班級名稱",term:"學期",archiveClass:"封存呢班",unarchive:"取消封存",deleteClass:"刪除呢班",renameClass:"改名",archived:"已封存",progressImportH:"匯入學習 App 進度",progressImportP:"六個 App 用同一格式匯出，呢度一鍵匯入。先預覽、先確認，星星永不減少；唔含姓名，只用化名對照。",importProgressFile:"揀進度檔（JSON）",pasteProgress:"或者貼上進度 JSON",previewImport:"預覽匯入",applyImport:"確認匯入",createUnmatched:"未對照到嘅化名，自動加入班級",downloadSample:"下載範例格式",exportProgress:"匯出全班進度（共用格式）",matched:"對照到",unmatched:"未對照到",importApplied:"進度已匯入，星星只升不跌。",importInvalid:"格式唔啱，冇匯入任何資料。請用 learnbridge-progress 格式。",classAdded:"班級已新增。",confirmDeleteClass:"確定刪除呢班同佢嘅本機資料？唔可以復原。",needClassName:"請輸入班級名稱。",lastClass:"至少保留一班。",sampleNote:"範例只係格式示範，唔係真小朋友資料。",newClassStudents:"新班由零開始，之後喺進階模式加小朋友（化名）。"},
+"zh-Hans":{skip:"跳到主要内容",title:"学伴桥 LearnBridge Hub",subtitle:"SEN／儿童学习机构后台 — 老师派功课、全班进度、家长周报",privacyPill:"本机优先 · 零收集 · 永不卖广告",demoPill:"示范资料（化名）",lang:"语言",a11y:"无障碍",fontSize:"字体大小",contrast:"高对比",motion:"减少动画",calm:"低刺激（柔和）",a11yNote:"支持键盘操作、屏幕阅读器标签与朗读（视装置语音而定）。",tabToday:"今日总览",tabAssign:"派功课",tabProgress:"全班进度",tabReport:"家长周报",tabAdvanced:"进阶管理",todayH:"今日，一眼看清",todayP:"不排名、不扣星、不制造压力。只看谁值得多陪伴、哪份功课要跟进。",dueH:"快到期／待跟进功课",goAssign:"派一份新功课",careH:"值得多陪伴的小朋友",careP:"按“重温到期＋最近未练习”温和提示，不是成绩排名。",appsH:"六个学习 App",appsP:"点一个 App，就可以直接派相关功课。进度由老师／家长导入或手动记录，不会自动收集儿童资料。",assignH:"派功课（三步）",step1:"第 1 步：选 App 和活动",preset:"活动范本",assignTitle:"功课名称（可改）",step2:"第 2 步：给谁做",grpAll:"全班",grpSupport:"需要朗读／大字支持",grpPick:"自选小朋友",step3:"第 3 步：时间和支持",dueDate:"完成日期",minutes:"建议分钟（短而好）",accom:"支持安排",note:"给家长的一句话（可选）",createAssign:"派出去",assignListH:"已派功课",assignListP:"点小朋友名牌可以标记完成／未完成；完成只加星，永不扣分。",childPreviewH:"小朋友看到的样子（预览）",progressH:"全班进度",progressP:"看全班哪个范畴最有信心、哪里要慢慢来；不显示排名。",studentsH:"每位小朋友（化名）",recordH:"记录一次练习（进阶）",student:"小朋友",recMinutes:"练习分钟",recStars:"新增星星（只加不减）",recordBtn:"记录并安排 1／3／7 日重温",reportH:"家长周报",reportP:"先讲做得好的地方，再给一个 5 分钟亲子小活动。不比较其他小朋友。",teacherNote:"老师一句话（可选）",genReport:"生成周报",readAloud:"朗读",copy:"复制文字",download:"下载",print:"打印",aiH:"AI 分析（家长／老师区）",aiP:"无 Key 也能用：本机规则分析零上传。可选自带最多 5 个 Agent，免费和本地优先；Key 只存这部装置，导出自动剔除。",localAi:"用本机分析（推荐）",agentH:"自带 AI Agent（最多 5 个）",aiPreview:"送出前预览（匿名汇总，不含姓名／化名）",aiConfirm:"我已看过预览，同意送去我选的 Agent",refreshPreview:"更新预览",sendAi:"送去所选 Agent 分析",clearKeys:"清除所有 Key",manageH:"班级管理",pseudoWarn:"私隐：请只用化名／编号，不要输入儿童全名、身份证、相片或联络资料。所有资料只存这部装置浏览器。",newNick:"新增小朋友化名",level:"程度",addStudent:"加入班级",dataH:"备份／导入／导出",exportJson:"导出备份 JSON（剔除 Key）",exportCsv:"导出进度 CSV",importJson:"导入备份",csvIn:"批量加入（每行：化名,程度）",importCsv:"批量加入",dangerH:"重设",resetDemo:"还原示范资料",wipeAll:"删除本机所有资料",compareH:"产品比较（摘要）",compareNote:"完整比较、定位和平台建议见仓库 docs/。价格与功能以各产品官方最新公布为准。",footer1:"学伴桥 LearnBridge Hub v1.1.0（工作名，公开品牌前查商标／域名／社交账号）· 首次开启需要网络，之后可离线使用核心功能。",footer2:"儿童永不卖广告 · 零追踪 · 资料只存装置 · AI 分析只在家长／老师进阶区",simpleMode:"一般模式",advMode:"进阶模式",toAdv:"切去进阶模式",toSimple:"切去一般模式",offline:"首次开启需要网络载入；之后核心功能可离线使用。所有班级资料只存这部装置，不上传、不追踪、没有广告。",students:"位小朋友",openAssign:"份功课未完成",reviewDue:"个重温到期",weekStars:"今周新增星星",none:"暂时没有，慢慢来就好。",due:"完成日期",doneCount:"已完成",assignDone:"已派出去，老师辛苦了！",pickOne:"请至少选一位小朋友。",todayOne:"今日只做一件事",mins:"分钟",rest:"累了就休息，明天再来也可以。",confidence:"全班信心",stars:"星星",mastery:"掌握",last:"最近练习",support:"支持",goal:"小目标",recorded:"已记录，星星只升不跌。",copied:"已复制。",added:"已加入。",needNick:"请输入化名。",confirmWipe:"确定删除本机所有班级资料？这个动作不可以复原。",confirmReset:"还原示范资料会取代现有本机资料，确定？",confirmImport:"导入会取代现有本机资料，确定？",badFile:"档案格式不对，没有导入任何资料。",imported:"导入完成。",wiped:"已删除本机资料。",aiNeedConfirm:"请先看预览并勾选同意。",aiSending:"分析中…",aiFail:"连不到所选 Agent（可能未开本地服务、Key 未填或浏览器跨域限制）。本机分析仍然可用，没有资料被成功送出。",keysCleared:"所有 Key 已清除。",reportTitle:"家长周报",hello:"你好！这个星期",didWell:"做得好的地方",nextStep:"下一步小步",homeFun:"家里 5 分钟小活动",reviewPlan:"重温小计划",teacherWord:"老师一句话",closing:"不用和其他小朋友比较。短短的、开心做，就是最好的进步。",strongApp:"最有信心",gentleApp:"慢慢来的范畴",weekPractice:"今周练习",totalStars:"累积星星",homeTipDefault:"选一个生活小任务一起做，做完给一个具体赞赏。",localAiTitle:"本机分析（零上传）",nextWeek:"下星期建议",balance:"平衡安排",supportTip:"支持提示",classLabel:"班级",switchClass:"切换班级",addClass:"新增班级",className:"班级名称",term:"学期",archiveClass:"封存这班",unarchive:"取消封存",deleteClass:"删除这班",renameClass:"改名",archived:"已封存",progressImportH:"导入学习 App 进度",progressImportP:"六个 App 用同一格式导出，这里一键导入。先预览、先确认，星星永不减少；不含姓名，只用化名对照。",importProgressFile:"选进度档（JSON）",pasteProgress:"或者贴上进度 JSON",previewImport:"预览导入",applyImport:"确认导入",createUnmatched:"未对照到的化名，自动加入班级",downloadSample:"下载范例格式",exportProgress:"导出全班进度（共用格式）",matched:"对照到",unmatched:"未对照到",importApplied:"进度已导入，星星只升不跌。",importInvalid:"格式不对，没有导入任何资料。请用 learnbridge-progress 格式。",classAdded:"班级已新增。",confirmDeleteClass:"确定删除这班和它的本机资料？不可以复原。",needClassName:"请输入班级名称。",lastClass:"至少保留一班。",sampleNote:"范例只是格式示范，不是真小朋友资料。",newClassStudents:"新班由零开始，之后在进阶模式加小朋友（化名）。"},
+"en":{skip:"Skip to main content",title:"LearnBridge Hub 學伴橋",subtitle:"SEN / children's learning centre dashboard — assignments, class progress, parent weekly reports",privacyPill:"Local-first · Zero collection · Never any ads",demoPill:"Demo data (pseudonyms)",lang:"Language",a11y:"Accessibility",fontSize:"Font size",contrast:"High contrast",motion:"Reduce motion",calm:"Low stimulation",a11yNote:"Keyboard friendly, screen-reader labels, and read-aloud (depends on device voices).",tabToday:"Today",tabAssign:"Assign",tabProgress:"Class progress",tabReport:"Parent report",tabAdvanced:"Advanced",todayH:"Today at a glance",todayP:"No ranking, no star deductions, no pressure. Just who could use extra company and what needs follow-up.",dueH:"Due soon / follow-up",goAssign:"Assign new homework",careH:"Children who could use extra company",careP:"Gentle hints from reviews due and recent practice — never a ranking.",appsH:"Six learning apps",appsP:"Tap an app to assign related homework. Progress is imported or recorded by adults; nothing is collected automatically.",assignH:"Assign homework (3 steps)",step1:"Step 1: Choose app and activity",preset:"Activity template",assignTitle:"Homework title (editable)",step2:"Step 2: Who is it for",grpAll:"Whole class",grpSupport:"Needs read-aloud / large text",grpPick:"Choose children",step3:"Step 3: Time and support",dueDate:"Due date",minutes:"Suggested minutes (short is good)",accom:"Support arrangements",note:"One line for parents (optional)",createAssign:"Assign it",assignListH:"Assigned homework",assignListP:"Tap a child's tag to mark done / not yet. Done only adds stars, never deducts.",childPreviewH:"What the child sees (preview)",progressH:"Class progress",progressP:"See where the class feels confident and where to go slowly. No ranking shown.",studentsH:"Each child (pseudonym)",recordH:"Record a practice session (advanced)",student:"Child",recMinutes:"Practice minutes",recStars:"New stars (only ever added)",recordBtn:"Record + schedule 1/3/7-day reviews",reportH:"Parent weekly report",reportP:"Start with what went well, then one 5-minute family activity. No comparison with other children.",teacherNote:"One line from the teacher (optional)",genReport:"Generate report",readAloud:"Read aloud",copy:"Copy text",download:"Download",print:"Print",aiH:"AI analysis (parent / teacher area)",aiP:"Works with no key: on-device rule analysis, zero upload. Optionally bring up to 5 agents, free and local first; keys stay on this device and are excluded from exports.",localAi:"Use on-device analysis (recommended)",agentH:"Bring your own AI agents (up to 5)",aiPreview:"Preview before sending (anonymous aggregate, no names)",aiConfirm:"I have read the preview and agree to send it to my chosen agent",refreshPreview:"Refresh preview",sendAi:"Send to selected agent",clearKeys:"Clear all keys",manageH:"Class management",pseudoWarn:"Privacy: use pseudonyms / codes only. Never enter a child's full name, ID, photo or contact details. Everything stays in this device's browser.",newNick:"New child pseudonym",level:"Level",addStudent:"Add to class",dataH:"Backup / import / export",exportJson:"Export backup JSON (keys excluded)",exportCsv:"Export progress CSV",importJson:"Import backup",csvIn:"Bulk add (one per line: pseudonym,level)",importCsv:"Bulk add",dangerH:"Reset",resetDemo:"Restore demo data",wipeAll:"Delete all local data",compareH:"Product comparison (summary)",compareNote:"Full comparison, positioning and platform advice are in the repo docs/. Prices and features follow each product's official announcements.",footer1:"LearnBridge Hub v1.1.0 (working name; check trademark/domain/social before public branding) · First open needs network; core features then work offline.",footer2:"Never ads for children · Zero tracking · Data stays on device · AI analysis only in the parent/teacher advanced area",simpleMode:"Simple mode",advMode:"Advanced mode",toAdv:"Switch to advanced",toSimple:"Switch to simple",offline:"First open needs network to load; core features then work offline. All class data stays on this device — no upload, no tracking, no ads.",students:"children",openAssign:"assignments not finished",reviewDue:"reviews due",weekStars:"new stars this week",none:"Nothing for now — slowly is fine.",due:"Due",doneCount:"done",assignDone:"Assigned. Thank you, teacher!",pickOne:"Please choose at least one child.",todayOne:"Just one thing today",mins:"minutes",rest:"Rest when tired; tomorrow is fine too.",confidence:"Class confidence",stars:"stars",mastery:"mastery",last:"last practice",support:"support",goal:"small goal",recorded:"Recorded. Stars only ever go up.",copied:"Copied.",added:"Added.",needNick:"Please enter a pseudonym.",confirmWipe:"Delete all local class data? This cannot be undone.",confirmReset:"Restoring demo data replaces current local data. Continue?",confirmImport:"Importing replaces current local data. Continue?",badFile:"That file format is not right; nothing was imported.",imported:"Import complete.",wiped:"Local data deleted.",aiNeedConfirm:"Please read the preview and tick consent first.",aiSending:"Analysing…",aiFail:"Could not reach the selected agent (local service off, missing key, or browser CORS limit). On-device analysis still works; nothing was successfully sent.",keysCleared:"All keys cleared.",reportTitle:"Parent weekly report",hello:"Hello! This week",didWell:"What went well",nextStep:"Next small step",homeFun:"5-minute family activity",reviewPlan:"Review plan",teacherWord:"From the teacher",closing:"No need to compare with other children. Short and happy is real progress.",strongApp:"Most confident",gentleApp:"Take-it-slowly area",weekPractice:"Practice this week",totalStars:"Total stars",homeTipDefault:"Pick one small everyday task to do together, then give one specific praise.",localAiTitle:"On-device analysis (zero upload)",nextWeek:"Next week suggestion",balance:"Balanced plan",supportTip:"Support tip",classLabel:"Class",switchClass:"Switch class",addClass:"Add class",className:"Class name",term:"Term",archiveClass:"Archive this class",unarchive:"Unarchive",deleteClass:"Delete this class",renameClass:"Rename",archived:"Archived",progressImportH:"Import learning-app progress",progressImportP:"All six apps export in one shared format; import here in one tap. Preview first, confirm, stars never decrease. Pseudonyms only, no real names.",importProgressFile:"Choose progress file (JSON)",pasteProgress:"Or paste progress JSON",previewImport:"Preview import",applyImport:"Confirm import",createUnmatched:"Add unmatched pseudonyms to the class",downloadSample:"Download sample format",exportProgress:"Export class progress (shared format)",matched:"matched",unmatched:"unmatched",importApplied:"Progress imported. Stars only ever go up.",importInvalid:"That format is not right; nothing was imported. Use the learnbridge-progress format.",classAdded:"Class added.",confirmDeleteClass:"Delete this class and its local data? This cannot be undone.",needClassName:"Please enter a class name.",lastClass:"Keep at least one class.",sampleNote:"The sample only demonstrates the format; it is not a real child.",newClassStudents:"A new class starts empty; add children (pseudonyms) in advanced mode."}
 };
 const APPS=[
 {id:"cangjie",ico:"⌨",color:"#0f766e",name:{"zh-Hant":"倉頡及速成小特工","zh-Hans":"仓颉及速成小特工",en:"Cangjie & Sucheng Little Agent"},skill:{"zh-Hant":"中文輸入法","zh-Hans":"中文输入法",en:"Chinese input"},presets:[{"zh-Hant":"字根家族小任務（5 個字）","zh-Hans":"字根家族小任务（5 个字）",en:"Radical family mini-task (5 characters)"},{"zh-Hant":"速成首尾碼練習","zh-Hans":"速成首尾码练习",en:"Sucheng first-last code practice"},{"zh-Hant":"生活詞語打字卡","zh-Hans":"生活词语打字卡",en:"Everyday words typing card"}]},
@@ -283,9 +316,22 @@ function seed(){
  ];
  return{version:1,className:"P1–P3 愛心班（示範）",students,assignments};
 }
-let state;
-try{state=JSON.parse(localStorage.getItem("lb_state_v1"))||seed()}catch(e){state=seed()}
-function save(){localStorage.setItem("lb_state_v1",JSON.stringify(state))}
+function seedRoot(){const c=seed();return{version:2,activeClassId:"c1",classes:[{id:"c1",name:c.className,term:"",archived:false,students:c.students,assignments:c.assignments}]}}
+function migrateRoot(raw){
+ if(raw&&Array.isArray(raw.classes)&&raw.classes.length){
+  raw.classes.forEach(c=>{c.students=c.students||[];c.assignments=c.assignments||[];c.archived=!!c.archived});
+  if(!raw.classes.find(c=>c.id===raw.activeClassId))raw.activeClassId=raw.classes[0].id;
+  raw.version=2;return raw;
+ }
+ if(raw&&Array.isArray(raw.students)){
+  return{version:2,activeClassId:"c1",classes:[{id:"c1",name:raw.className||"我的班級",term:"",archived:false,students:raw.students,assignments:raw.assignments||[]}]};
+ }
+ return seedRoot();
+}
+let root;
+try{root=migrateRoot(JSON.parse(localStorage.getItem("lb_state_v1")))}catch(e){root=seedRoot()}
+let state=root.classes.find(c=>c.id===root.activeClassId)||root.classes[0];
+function save(){localStorage.setItem("lb_state_v1",JSON.stringify(root))}
 save();
 const appById=id=>APPS.find(a=>a.id===id)||APPS[0];
 const stuById=id=>state.students.find(s=>s.id===id);
@@ -499,7 +545,92 @@ function renderAdvanced(){
  $("#newSupport").innerHTML=SUPPORT.map(x=>`<label><input type="checkbox" class="newSup" value="${x.id}"> ${esc(x.t[lang])}</label>`).join("");
  renderAgents();renderCompare();
 }
-function renderAll(){renderStats();renderAssignForm();renderProgress();renderReport();if(mode==="advanced")renderAdvanced()}
+
+function renderClasses(){
+ const sel=$("#classSel");if(!sel)return;
+ sel.innerHTML=root.classes.map(c=>`<option value="${c.id}" ${c.id===state.id?"selected":""}>${esc(c.name||c.id)}${c.term?" · "+esc(c.term):""}${c.archived?"（"+t("archived")+"）":""} · ${c.students.length} ${t("students")}</option>`).join("");
+ $("#classMeta").textContent=`${state.students.length} ${t("students")} · ${state.assignments.length} ${lang==="en"?"assignments":"份功課"}`;
+ const list=$("#classList");
+ if(list)list.innerHTML=root.classes.map(c=>`<p><b>${esc(c.name||c.id)}</b> <span class="muted">${esc(c.term||"")} · ${c.students.length} ${t("students")} · ${c.assignments.length} ${lang==="en"?"assignments":"份功課"}${c.archived?" · "+t("archived"):""}${c.id===state.id?" · ●":""}</span></p>`).join("");
+ const ab=$("#archiveClassBtn");if(ab)ab.textContent=state.archived?t("unarchive"):t("archiveClass");
+}
+function switchClass(id){
+ const c=root.classes.find(x=>x.id===id);if(!c)return;
+ root.activeClassId=id;state=c;save();renderAll();
+}
+const PROGRESS_FORMAT="learnbridge-progress";
+function normalizeProgressRecord(r){
+ if(!r||typeof r!=="object")return null;
+ const app=r.app;if(!APPS.find(a=>a.id===app))return null;
+ const nick=String(r.child?.pseudonym||r.pseudonym||"").trim().slice(0,20);if(!nick)return null;
+ const p=r.progress||{};
+ const num=(v,max)=>{const n=Number(v);return Number.isFinite(n)?Math.max(0,Math.min(max,n)):0};
+ const dateOk=s=>typeof s==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(s)?s:null;
+ return{app,pseudonym:nick,level:["K1","K2","K3","P1","P2","P3"].includes(r.child?.level)?r.child.level:null,
+  mastery:Math.round(num(p.mastery,100)),stars:Math.round(num(p.stars,100000)),weekStars:Math.round(num(p.weekStars,100000)),
+  minutes:Math.round(num(p.minutes,1000000)),last:dateOk(p.lastPractice||p.last),review:dateOk(p.reviewDue||p.review),
+  exportedAt:typeof r.exportedAt==="string"?r.exportedAt:null};
+}
+function parseProgressPayload(text){
+ const j=JSON.parse(text);
+ let records=[];
+ if(j&&j.format===PROGRESS_FORMAT)records=[j];
+ else if(j&&j.format===PROGRESS_FORMAT+"-batch"&&Array.isArray(j.records))records=j.records;
+ else if(Array.isArray(j))records=j;
+ else throw new Error("format");
+ const out=records.map(normalizeProgressRecord).filter(Boolean);
+ if(!out.length)throw new Error("empty");
+ return out;
+}
+let pendingImport=null;
+function previewProgressImport(records){
+ pendingImport=records;
+ const rows=records.map(r=>{
+  const s=state.students.find(x=>x.nick===r.pseudonym);
+  const old=s?.progress[r.app];
+  return`<tr><td>${esc(r.pseudonym)}<br><span class="chip ${s?"done":"todo"}">${s?t("matched"):t("unmatched")}</span></td>
+   <td>${esc(appById(r.app).name[lang])}</td>
+   <td>${old?old.mastery+"% → ":""}<b>${Math.max(old?.mastery||0,r.mastery)}%</b></td>
+   <td>★ ${old?old.stars+" → ":""}<b>${Math.max(old?.stars||0,r.stars)}</b></td>
+   <td>${r.minutes} ${t("mins")}</td></tr>`;
+ }).join("");
+ $("#importPreviewBox").innerHTML=`<div style="overflow-x:auto"><table><thead><tr><th>${t("student")}</th><th>App</th><th>${t("mastery")}</th><th>★</th><th>${t("weekPractice")}</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+ $("#applyImport").disabled=false;
+}
+function applyProgressImport(){
+ if(!pendingImport)return;
+ let applied=0,skipped=0;
+ pendingImport.forEach(r=>{
+  let s=state.students.find(x=>x.nick===r.pseudonym);
+  if(!s){
+   if(!$("#createUnmatched").checked){skipped++;return}
+   const progress={};APPS.forEach(a=>progress[a.id]={mastery:20,stars:0,minutes:0,weekStars:0,last:todayStr(),review:addDays(todayStr(),1)});
+   s={id:"s"+Date.now()+applied,nick:r.pseudonym,level:r.level||"P1",support:[],goal:{"zh-Hant":"自己完成一次 8 分鐘練習","zh-Hans":"自己完成一次 8 分钟练习",en:"Finish one 8-minute practice independently"},progress};
+   state.students.push(s);
+  }
+  const p=s.progress[r.app]||(s.progress[r.app]={mastery:0,stars:0,minutes:0,weekStars:0,last:todayStr(),review:addDays(todayStr(),1)});
+  p.mastery=Math.max(p.mastery,r.mastery);
+  p.stars=Math.max(p.stars,r.stars);
+  p.weekStars=Math.max(p.weekStars,r.weekStars);
+  p.minutes=Math.max(p.minutes,r.minutes);
+  if(r.last&&r.last>p.last)p.last=r.last;
+  p.review=r.review||addDays(p.last,1);
+  applied++;
+ });
+ pendingImport=null;$("#applyImport").disabled=true;$("#importPreviewBox").innerHTML="";
+ save();renderAll();
+ $("#importMsg").textContent="✅ "+t("importApplied")+` (${applied}${skipped?" / "+t("unmatched")+" "+skipped:""})`;
+}
+function progressExportPayload(){
+ const records=[];
+ state.students.forEach(s=>APPS.forEach(a=>{const p=s.progress[a.id];if(!p)return;
+  records.push({format:PROGRESS_FORMAT,schemaVersion:"1.0",app:a.id,exportedAt:new Date().toISOString(),
+   child:{pseudonym:s.nick,level:s.level},
+   progress:{mastery:p.mastery,stars:p.stars,weekStars:p.weekStars,minutes:p.minutes,lastPractice:p.last,reviewDue:p.review},
+   source:{appName:a.name.en,exporter:"learnbridge-hub"}})}));
+ return{format:PROGRESS_FORMAT+"-batch",schemaVersion:"1.0",exportedAt:new Date().toISOString(),className:state.name,records};
+}
+function renderAll(){renderClasses();renderStats();renderAssignForm();renderProgress();renderReport();if(mode==="advanced")renderAdvanced()}
 function download(name,text,type="text/plain"){
  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 }
@@ -565,7 +696,7 @@ $("#addStudent").onclick=()=>{
  state.students.push({id:"s"+Date.now(),nick,level:$("#newLevel").value,support:$$(".newSup:checked").map(x=>x.value),goal:{"zh-Hant":"自己完成一次 8 分鐘練習","zh-Hans":"自己完成一次 8 分钟练习",en:"Finish one 8-minute practice independently"},progress});
  $("#newNick").value="";save();$("#addMsg").textContent="✅ "+t("added");renderAll();
 };
-$("#exportJson").onclick=()=>download("learnbridge-backup-"+todayStr()+".json",JSON.stringify({app:"learnbridge-hub",version:1,exportedAt:new Date().toISOString(),state},null,2),"application/json");
+$("#exportJson").onclick=()=>download("learnbridge-backup-"+todayStr()+".json",JSON.stringify({app:"learnbridge-hub",version:2,exportedAt:new Date().toISOString(),state:root},null,2),"application/json");
 $("#exportCsv").onclick=()=>{
  const rows=[["pseudonym","level","app","mastery","stars","minutes","last","review"]];
  state.students.forEach(s=>APPS.forEach(a=>{const p=s.progress[a.id];rows.push([s.nick,s.level,a.id,p.mastery,p.stars,p.minutes,p.last,p.review])}));
@@ -575,9 +706,9 @@ $("#importFile").onchange=e=>{
  const f=e.target.files[0];if(!f)return;
  f.text().then(txt=>{
   try{const j=JSON.parse(txt);const st=j.state||j;
-   if(!st||!Array.isArray(st.students)||!Array.isArray(st.assignments))throw 0;
+   if(!st||!(Array.isArray(st.classes)||Array.isArray(st.students)))throw 0;
    if(!confirm(t("confirmImport")))return;
-   state=st;save();renderAll();$("#dataMsg").textContent="✅ "+t("imported");
+   root=migrateRoot(st);state=root.classes.find(c=>c.id===root.activeClassId)||root.classes[0];save();renderAll();$("#dataMsg").textContent="✅ "+t("imported");
   }catch(err){$("#dataMsg").textContent=t("badFile")}
  });
 };
@@ -589,8 +720,49 @@ $("#importCsv").onclick=()=>{
  });
  $("#csvIn").value="";save();$("#dataMsg").textContent="✅ "+t("added")+" × "+n;renderAll();
 };
-$("#resetDemo").onclick=()=>{if(confirm(t("confirmReset"))){state=seed();save();renderAll()}};
-$("#wipeAll").onclick=()=>{if(confirm(t("confirmWipe"))){localStorage.removeItem("lb_state_v1");state={version:1,className:"",students:[],assignments:[]};save();renderAll();$("#dataMsg").textContent=t("wiped")}};
+$("#resetDemo").onclick=()=>{if(confirm(t("confirmReset"))){root=seedRoot();state=root.classes[0];save();renderAll()}};
+$("#wipeAll").onclick=()=>{if(confirm(t("confirmWipe"))){localStorage.removeItem("lb_state_v1");root={version:2,activeClassId:"c1",classes:[{id:"c1",name:"",term:"",archived:false,students:[],assignments:[]}]};state=root.classes[0];save();renderAll();$("#dataMsg").textContent=t("wiped")}};
+
+$("#classSel").onchange=e=>switchClass(e.target.value);
+$("#addClassBtn").onclick=()=>{
+ const name=$("#newClassName").value.trim();if(!name){$("#classMsg").textContent=t("needClassName");return}
+ const c={id:"c"+Date.now(),name:name.slice(0,40),term:$("#newClassTerm").value.trim().slice(0,20),archived:false,students:[],assignments:[]};
+ root.classes.push(c);$("#newClassName").value="";$("#newClassTerm").value="";
+ switchClass(c.id);$("#classMsg").textContent="✅ "+t("classAdded");
+};
+$("#renameClassBtn").onclick=()=>{
+ const name=$("#newClassName").value.trim();if(!name){$("#classMsg").textContent=t("needClassName");return}
+ state.name=name.slice(0,40);const term=$("#newClassTerm").value.trim();if(term)state.term=term.slice(0,20);
+ save();renderAll();$("#classMsg").textContent="✅ "+state.name;
+};
+$("#archiveClassBtn").onclick=()=>{
+ state.archived=!state.archived;save();
+ if(state.archived){const next=root.classes.find(c=>!c.archived);if(next){switchClass(next.id);return}}
+ renderAll();
+};
+$("#deleteClassBtn").onclick=()=>{
+ if(root.classes.length<=1){$("#classMsg").textContent=t("lastClass");return}
+ if(!confirm(t("confirmDeleteClass")))return;
+ root.classes=root.classes.filter(c=>c.id!==state.id);
+ switchClass(root.classes[0].id);
+};
+$("#previewImport").onclick=()=>{
+ try{previewProgressImport(parseProgressPayload($("#progressPaste").value));$("#importMsg").textContent=""}
+ catch(e){pendingImport=null;$("#applyImport").disabled=true;$("#importPreviewBox").innerHTML="";$("#importMsg").textContent=t("importInvalid")}
+};
+$("#progressFile").onchange=e=>{
+ const f=e.target.files[0];if(!f)return;
+ f.text().then(txt=>{$("#progressPaste").value=txt;$("#previewImport").click()});
+};
+$("#applyImport").onclick=applyProgressImport;
+$("#downloadSample").onclick=()=>{
+ const sample={format:PROGRESS_FORMAT,schemaVersion:"1.0",app:"numbers",exportedAt:new Date().toISOString(),
+  child:{pseudonym:state.students[0]?.nick||"星星01",level:state.students[0]?.level||"P1"},
+  progress:{mastery:60,stars:15,weekStars:3,minutes:40,lastPractice:todayStr(),reviewDue:addDays(todayStr(),1)},
+  source:{appName:"Magic Number Park",appVersion:"sample"},note:t("sampleNote")};
+ download("learnbridge-progress-sample.json",JSON.stringify(sample,null,2),"application/json");
+};
+$("#exportProgress").onclick=()=>download("learnbridge-progress-"+todayStr()+".json",JSON.stringify(progressExportPayload(),null,2),"application/json");
 /* restore a11y */
 (function(){
  const f=localStorage.getItem("lb_font");if(f){$("#fontSel").value=f;document.body.classList.add(f)}

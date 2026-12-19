@@ -24,7 +24,7 @@ SEN／兒童學習機構後台：老師派功課、全班進度、家長週報�
 
 - 請只用化名／編號，唔好輸入兒童全名、身份證、相片或聯絡資料。
 - 目前無雲同步、無多老師即時協作；換裝置靠匯出／匯入備份 JSON（剔除 Key）。
-- 六個學習 App 進度暫由老師手動記錄或 CSV／JSON 匯入，未有自動同步 API。
+- 六個學習 App 進度可用共用格式（learnbridge-progress v1.0）匯入／匯出，先預覽後確認、星星永不減少；未有自動同步 API。
 - 真 AI 連線需用家自己嘅本地服務或 Key，未驗證所有供應商 CORS／額度。
 
 ## 文件
@@ -32,11 +32,12 @@ SEN／兒童學習機構後台：老師派功課、全班進度、家長週報�
 - `docs/product-comparison.md` — 產品比較、定位、缺口與優化排期
 - `docs/platform-and-privacy.md` — 平台建議（只上 GitHub＋Pages）、變現與私隱
 - `docs/user-guide.md` — 三語使用指南
+- `docs/progress-format.md` — 六 App 共用進度格式（連 JSON Schema 同 `samples/` 範例）
 - `tests/test_app.py` — 自動測試（`python3 tests/test_app.py`）
 
 ## 版本
 
-v1.0.0（2026-12-19）首版試點。
+v1.1.0（2026-12-19）：六 App 共用進度匯入格式＋多班管理（切換／新增／改名／封存／刪除、學期）；v1.0.0 首版試點。
 
 ---
 
